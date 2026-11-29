@@ -9,12 +9,15 @@ namespace Teacher
             Start,
             Excavation,
             Assembly,
-            Finished
+            Identification,
+            AnimalInfo
         }
 
         [SerializeField] private StartStageController startStage;
         [SerializeField] private ExcavationStageController excavationStage;
         [SerializeField] private AssemblyStageController assemblyStage;
+        [SerializeField] private IdentificationPanel identificationPanel;
+        [SerializeField] private GameObject animalInfoScreen;
 
         private Stage currentStage = Stage.Start;
 
@@ -22,18 +25,22 @@ namespace Teacher
         {
             startStage.Finished += StartExcavation;
             excavationStage.Finished += StartAssembly;
-            assemblyStage.Finished += FinishGame;
+            assemblyStage.Finished += StartIdentification;
+            identificationPanel.Finished += ShowAnimalInfo;
         }
 
         private void OnDisable()
         {
             startStage.Finished -= StartExcavation;
             excavationStage.Finished -= StartAssembly;
-            assemblyStage.Finished -= FinishGame;
+            assemblyStage.Finished -= StartIdentification;
+            identificationPanel.Finished -= ShowAnimalInfo;
         }
 
         private void Start()
         {
+            identificationPanel.End();
+            animalInfoScreen.SetActive(false);
             startStage.Begin();
         }
 
@@ -57,13 +64,24 @@ namespace Teacher
             assemblyStage.Begin();
         }
 
-        private void FinishGame()
+        private void StartIdentification()
         {
             if (currentStage != Stage.Assembly)
                 return;
 
-            currentStage = Stage.Finished;
+            currentStage = Stage.Identification;
             assemblyStage.End();
+            identificationPanel.Begin();
+        }
+
+        private void ShowAnimalInfo()
+        {
+            if (currentStage != Stage.Identification)
+                return;
+
+            currentStage = Stage.AnimalInfo;
+            identificationPanel.End();
+            animalInfoScreen.SetActive(true);
         }
     }
 }
