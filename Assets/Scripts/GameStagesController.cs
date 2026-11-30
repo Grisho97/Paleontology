@@ -8,6 +8,8 @@ public class GameStagesController : MonoBehaviour
     ExcavationStageController excavationStageController;
     [SerializeField]
     PuzzleStageController puzzleStageController;
+    [SerializeField]
+    QuizStageController quizStageController;
     void OnStartScreenStageEnded()
     {
         excavationStageController.Begin();
@@ -15,6 +17,10 @@ public class GameStagesController : MonoBehaviour
     void OnExcavationStageFinal()
     {
         puzzleStageController.Begin();
+    }
+    void OnPuzzleStageFinale()
+    {
+        quizStageController.Begin();
     }
     void Start()
     {
@@ -24,11 +30,13 @@ public class GameStagesController : MonoBehaviour
     {
         startScreenContntroller.StartScreenStageEnded += OnStartScreenStageEnded;
         excavationStageController.ExcavationStageFinal += OnExcavationStageFinal;
+        puzzleStageController.EndPuzzle += OnPuzzleStageFinale;
     }
 
     void OnDisable()
     {
         startScreenContntroller.StartScreenStageEnded -= OnStartScreenStageEnded;
         excavationStageController.ExcavationStageFinal -= OnExcavationStageFinal;
+        puzzleStageController.EndPuzzle -= OnPuzzleStageFinale;
     }
 }
