@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameStagesController : MonoBehaviour
 {
@@ -10,6 +11,8 @@ public class GameStagesController : MonoBehaviour
     PuzzleStageController puzzleStageController;
     [SerializeField]
     QuizStageController quizStageController;
+    [SerializeField]
+    InformationStageController informationStageController;
     void OnStartScreenStageEnded()
     {
         excavationStageController.Begin();
@@ -22,6 +25,14 @@ public class GameStagesController : MonoBehaviour
     {
         quizStageController.Begin();
     }
+    void OnQuizStageEnded()
+    {
+        informationStageController.Begin();
+    }
+    void OnInformationStageEnded()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
     void Start()
     {
         startScreenContntroller.Begin();
@@ -31,6 +42,8 @@ public class GameStagesController : MonoBehaviour
         startScreenContntroller.StartScreenStageEnded += OnStartScreenStageEnded;
         excavationStageController.ExcavationStageFinal += OnExcavationStageFinal;
         puzzleStageController.EndPuzzle += OnPuzzleStageFinale;
+        quizStageController.QuizStageEnded += OnQuizStageEnded;
+        informationStageController.InformationStageEnded += OnInformationStageEnded;
     }
 
     void OnDisable()
@@ -38,5 +51,7 @@ public class GameStagesController : MonoBehaviour
         startScreenContntroller.StartScreenStageEnded -= OnStartScreenStageEnded;
         excavationStageController.ExcavationStageFinal -= OnExcavationStageFinal;
         puzzleStageController.EndPuzzle -= OnPuzzleStageFinale;
+        quizStageController.QuizStageEnded -= OnQuizStageEnded;
+        informationStageController.InformationStageEnded -= OnInformationStageEnded;
     }
 }

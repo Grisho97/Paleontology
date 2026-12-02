@@ -1,9 +1,12 @@
 using System;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class AnswerHolder : MonoBehaviour
 {
+    [SerializeField]
+    TMP_Text headerText;
     [SerializeField]
     Button showTrueAnswer;
     [SerializeField]
@@ -11,10 +14,11 @@ public class AnswerHolder : MonoBehaviour
     [SerializeField]
     Button trueAnswer;
     public event Action CorrectAnswer;
-    void CheckAnswer(Button button)
+    void CheckAnswer(Button button, string text = "Все правильно!")
     {
         if(button == trueAnswer)
         {
+            headerText.text = text;
             button.image.color = Color.green;
             CorrectAnswer.Invoke();
         }
@@ -29,7 +33,7 @@ public class AnswerHolder : MonoBehaviour
         {
             button.onClick.AddListener(()=>CheckAnswer(button));
         }
-        showTrueAnswer.onClick.AddListener(()=>CheckAnswer(trueAnswer));
+        showTrueAnswer.onClick.AddListener(()=>CheckAnswer(trueAnswer, "Правильный ответ - " + trueAnswer.GetComponentInChildren<TMP_Text>().text));
     }
 
     void Update()

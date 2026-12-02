@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -9,6 +10,14 @@ public class QuizStageController : MonoBehaviour
     RectTransform quizScreen;
     [SerializeField]
     float fadeTime = 0.75f;
+    CanvasGroup canvasGroup;
+    public event Action QuizStageEnded;
+    IEnumerator WaitForEnd()
+    {
+        yield return new WaitForSeconds(4f);
+        quizScreen.gameObject.SetActive(false);
+        QuizStageEnded.Invoke();
+    }
     IEnumerator FadeIn(CanvasGroup canvasGroup)
     {
         float deltaTime = 0f;
@@ -22,7 +31,7 @@ public class QuizStageController : MonoBehaviour
     }
     public void Begin()
     {
-        CanvasGroup canvasGroup = quizScreen.GetComponent<CanvasGroup>();
+        canvasGroup = quizScreen.GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;
         quizScreen.gameObject.SetActive(true);
@@ -30,7 +39,8 @@ public class QuizStageController : MonoBehaviour
     }
     void End()
     {
-        //quizScreen.gameObject.SetActive(false);
+        canvasGroup.interactable = false;
+        StartCoroutine(WaitForEnd());
     }
     void OnEnable()
     {
