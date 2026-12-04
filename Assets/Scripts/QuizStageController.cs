@@ -31,6 +31,7 @@ public class QuizStageController : MonoBehaviour
     }
     public void Begin()
     {
+        answerHolder.Initialize();
         canvasGroup = quizScreen.GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;

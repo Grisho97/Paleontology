@@ -10,6 +10,10 @@ public class ToolSelecter : MonoBehaviour
     [SerializeField]
     Button pickaxeButton;
     PikedTool pikedTool = PikedTool.Empty;
+    public void SetPikedToolInDefault()
+    {
+        pikedTool = PikedTool.Empty;
+    }
     public PikedTool GetPikedTool()
     {
         return pikedTool;

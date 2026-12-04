@@ -20,6 +20,14 @@ public class LayerGridController : MonoBehaviour
     private int removedRawsCount = 0;
     public RawImage[] raws;
     public event Action LayerFinished;
+    public void ResetLayer()
+    {
+        isFinal = false;
+        foreach(RawImage raw in raws)
+        {
+            raw.gameObject.SetActive(true);
+        }
+    }
     public void HideBrush()
     {
         brush.gameObject.SetActive(false);

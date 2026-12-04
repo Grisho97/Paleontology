@@ -15,6 +15,7 @@ public class GameStagesController : MonoBehaviour
     InformationStageController informationStageController;
     void OnStartScreenStageEnded()
     {
+        puzzleStageController.InitializeSkeletonPrefab();
         excavationStageController.Begin();
     }
     void OnExcavationStageFinal()
@@ -31,7 +32,7 @@ public class GameStagesController : MonoBehaviour
     }
     void OnInformationStageEnded()
     {
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        startScreenContntroller.Begin();
     }
     void Start()
     {

@@ -14,17 +14,23 @@ public class ExcavationStageController : MonoBehaviour
     [SerializeField]
     ToolSelecter toolSelecter;
     public event Action ExcavationStageFinal;
+    public void Initialize()
+    {
+        toolSelecter.SetPikedToolInDefault();
+        layersSequence.ResetLayers();
+    }
     public void Begin()
     {
+        Initialize();
         gameInterface.SetActive(true);
         bonePuzzleScreen.SetActive(true);
-        gameInterface.GetComponent<Animator>().SetTrigger("Trigger2");
         clickInput.enabled = true;
         layersSequence.enabled = true;
         toolSelecter.enabled = true;
     }
     public void End()
     {
+        gameInterface.SetActive(false);
         clickInput.enabled = false;
         layersSequence.enabled = false;
         toolSelecter.enabled = false;

@@ -31,10 +31,11 @@ public class StartScreenContntroller : MonoBehaviour
     public void Begin()
     {
         startScreen.SetActive(true);
+        startScreen.GetComponent<Animator>().SetTrigger("On");
     }
     void End()
     {
-        startScreen.GetComponent<Animator>().SetTrigger("Trigger");
+        startScreen.GetComponent<Animator>().SetTrigger("Off");
         StartCoroutine(DelayedDisapereance());
         StartScreenStageEnded.Invoke();
     }

@@ -14,6 +14,14 @@ public class AnswerHolder : MonoBehaviour
     [SerializeField]
     Button trueAnswer;
     public event Action CorrectAnswer;
+    public void Initialize()
+    {
+        foreach(Button button in buttons)
+        {
+            button.image.color = Color.white;
+        }
+        headerText.text = "Кто это?";
+    }
     void CheckAnswer(Button button, string text = "Все правильно!")
     {
         if(button == trueAnswer)
