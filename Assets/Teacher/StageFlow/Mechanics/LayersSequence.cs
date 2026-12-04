@@ -25,6 +25,14 @@ namespace Teacher
             }
         }
 
+        public void ResetLayers()
+        {
+            foreach (LayerGridController layer in layers)
+            {
+                layer.ResetLayer();
+            }
+        }
+
         public LayerGridController GetCurrentLayer()
         {
             foreach (LayerGridController layer in layers)

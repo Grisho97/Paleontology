@@ -26,6 +26,18 @@ namespace Teacher
             HideBrush();
         }
 
+        public void ResetLayer()
+        {
+            clearedTiles = 0;
+            IsFinished = false;
+            foreach (RawImage tile in tiles)
+            {
+                tile.gameObject.SetActive(true);
+            }
+
+            HideBrush();
+        }
+
         public void HideBrush()
         {
             brush.gameObject.SetActive(false);

@@ -1,0 +1,53 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Teacher
+{
+    public class AnimalInfoPanel : MonoBehaviour
+    {
+        [SerializeField] private TMP_Text animalName;
+        [SerializeField] private TMP_Text scientificName;
+        [SerializeField] private RawImage illustration;
+        [SerializeField] private TMP_Text description;
+        [SerializeField] private TMP_Text habitat;
+        [SerializeField] private TMP_Text diet;
+        [SerializeField] private TMP_Text distinctiveFeature;
+        [SerializeField] private Button continueButton;
+
+        public event Action Finished;
+
+        private void OnEnable()
+        {
+            continueButton.onClick.AddListener(ContinueRound);
+        }
+
+        private void OnDisable()
+        {
+            continueButton.onClick.RemoveListener(ContinueRound);
+        }
+
+        public void Begin(AnimalRoundData animal)
+        {
+            animalName.text = animal.AnimalName;
+            scientificName.text = animal.ScientificName;
+            illustration.texture = animal.Illustration;
+            description.text = animal.Description;
+            habitat.text = animal.Habitat;
+            diet.text = animal.Diet;
+            distinctiveFeature.text = animal.DistinctiveFeature;
+            gameObject.SetActive(true);
+        }
+
+        public void End()
+        {
+            gameObject.SetActive(false);
+        }
+
+        private void ContinueRound()
+        {
+            Finished?.Invoke();
+        }
+    }
+}

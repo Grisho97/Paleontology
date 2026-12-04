@@ -6,39 +6,49 @@ namespace Teacher
 {
     public class AssemblyStageController : MonoBehaviour
     {
-        [SerializeField] private PuzzleFinishController puzzleFinishController;
-        [SerializeField] private BoneMover[] bones;
+        [SerializeField] private RectTransform skeletonBoard;
         [SerializeField] private TMP_Text instruction;
+
+        private PuzzleFinishController currentSkeleton;
 
         public event Action Finished;
 
         private void OnEnable()
         {
-            puzzleFinishController.Finished += OnPuzzleFinished;
+            if (currentSkeleton != null)
+                currentSkeleton.Finished += OnPuzzleFinished;
         }
 
         private void OnDisable()
         {
-            puzzleFinishController.Finished -= OnPuzzleFinished;
+            if (currentSkeleton != null)
+                currentSkeleton.Finished -= OnPuzzleFinished;
+        }
+
+        public void PrepareSkeleton(PuzzleFinishController skeletonPrefab)
+        {
+            if (currentSkeleton != null)
+            {
+                currentSkeleton.Finished -= OnPuzzleFinished;
+                // Destroy happens at the end of the frame. Hide the old bones immediately.
+                currentSkeleton.gameObject.SetActive(false);
+                Destroy(currentSkeleton.gameObject);
+            }
+
+            currentSkeleton = Instantiate(skeletonPrefab, skeletonBoard, false);
+            if (isActiveAndEnabled)
+                currentSkeleton.Finished += OnPuzzleFinished;
         }
 
         public void Begin()
         {
-            foreach (BoneMover bone in bones)
-            {
-                bone.enabled = true;
-            }
-
+            currentSkeleton.SetMovementEnabled(true);
             instruction.text = "Перетащите части скелета, чтобы соединить их.";
         }
 
         public void End()
         {
-            foreach (BoneMover bone in bones)
-            {
-                bone.enabled = false;
-            }
-
+            currentSkeleton.SetMovementEnabled(false);
             instruction.text = "Скелет собран!";
         }
 

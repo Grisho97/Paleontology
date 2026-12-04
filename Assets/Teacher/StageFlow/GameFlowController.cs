@@ -1,7 +1,21 @@
+using System;
 using UnityEngine;
 
 namespace Teacher
 {
+    [Serializable]
+    public class AnimalRoundData
+    {
+        public PuzzleFinishController SkeletonPrefab;
+        public Texture2D Illustration;
+        public string AnimalName;
+        public string ScientificName;
+        [TextArea] public string Description;
+        [TextArea] public string Habitat;
+        [TextArea] public string Diet;
+        [TextArea] public string DistinctiveFeature;
+    }
+
     public class GameFlowController : MonoBehaviour
     {
         private enum Stage
@@ -17,40 +31,45 @@ namespace Teacher
         [SerializeField] private ExcavationStageController excavationStage;
         [SerializeField] private AssemblyStageController assemblyStage;
         [SerializeField] private IdentificationPanel identificationPanel;
-        [SerializeField] private GameObject animalInfoScreen;
+        [SerializeField] private AnimalInfoPanel animalInfoPanel;
+        [SerializeField] private AnimalRoundData animal;
 
         private Stage currentStage = Stage.Start;
 
         private void OnEnable()
         {
-            startStage.Finished += StartExcavation;
+            startStage.Finished += StartRound;
             excavationStage.Finished += StartAssembly;
             assemblyStage.Finished += StartIdentification;
             identificationPanel.Finished += ShowAnimalInfo;
+            animalInfoPanel.Finished += StartRound;
         }
 
         private void OnDisable()
         {
-            startStage.Finished -= StartExcavation;
+            startStage.Finished -= StartRound;
             excavationStage.Finished -= StartAssembly;
             assemblyStage.Finished -= StartIdentification;
             identificationPanel.Finished -= ShowAnimalInfo;
+            animalInfoPanel.Finished -= StartRound;
         }
 
         private void Start()
         {
             identificationPanel.End();
-            animalInfoScreen.SetActive(false);
+            animalInfoPanel.End();
             startStage.Begin();
         }
 
-        private void StartExcavation()
+        private void StartRound()
         {
-            if (currentStage != Stage.Start)
+            if (currentStage != Stage.Start && currentStage != Stage.AnimalInfo)
                 return;
 
             currentStage = Stage.Excavation;
             startStage.End();
+            animalInfoPanel.End();
+            assemblyStage.PrepareSkeleton(animal.SkeletonPrefab);
             excavationStage.Begin();
         }
 
@@ -81,7 +100,7 @@ namespace Teacher
 
             currentStage = Stage.AnimalInfo;
             identificationPanel.End();
-            animalInfoScreen.SetActive(true);
+            animalInfoPanel.Begin(animal);
         }
     }
 }

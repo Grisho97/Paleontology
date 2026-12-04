@@ -27,8 +27,10 @@ namespace Teacher
         public void Begin()
         {
             puzzleScreen.SetActive(true);
+            // Сначала включаем экран, чтобы Awake каждого слоя запомнил его ячейки.
             excavationScreen.SetActive(true);
-            clickInput.enabled = true;
+            layersSequence.ResetLayers();
+            clickInput.Begin();
             instruction.text = "Выберите инструмент и проводите по породе.";
             instruction.gameObject.SetActive(true);
         }

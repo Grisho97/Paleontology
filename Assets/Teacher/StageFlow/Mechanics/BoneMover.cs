@@ -26,7 +26,7 @@ namespace Teacher
 
         public void OnBeginDrag(PointerEventData eventData)
         {
-            if (eventData.button != PointerEventData.InputButton.Left || pointerId != null)
+            if (!puzzleFinishController.CanMove || eventData.button != PointerEventData.InputButton.Left || pointerId != null)
                 return;
 
             pointerId = eventData.pointerId;
@@ -37,7 +37,7 @@ namespace Teacher
 
         public void OnDrag(PointerEventData eventData)
         {
-            if (pointerId != eventData.pointerId)
+            if (!puzzleFinishController.CanMove || pointerId != eventData.pointerId)
                 return;
 
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
@@ -48,10 +48,7 @@ namespace Teacher
                 MoveGroup(delta);
             }
 
-            if (!puzzleFinishController.IsFinished)
-            {
-                TryMatch();
-            }
+            TryMatch();
         }
 
         public void OnEndDrag(PointerEventData eventData)
