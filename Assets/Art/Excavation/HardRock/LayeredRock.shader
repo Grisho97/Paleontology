@@ -7,6 +7,7 @@ Shader "Paleontology/UI/Layered Rock"
         _FractureTex ("Fresh fracture", 2D) = "white" {}
         _SedimentAmount ("Sediment coverage", Range(0, 1)) = 0.68
         _FractureWidth ("Fracture width", Range(0.04, 0.26)) = 0.20
+        _OuterEdgeRoughness ("Outer edge roughness (Canvas units)", Float) = 0
         _ThinCover ("Thin patch transparency", Range(0, 1)) = 0
         _ThinCoverArea ("Thin patch area (center XY, radii ZW)", Vector) = (0.5, 0.5, 0.5, 0.5)
         [HideInInspector] _DigMask ("Remaining cells", 2D) = "white" {}
@@ -49,6 +50,7 @@ Shader "Paleontology/UI/Layered Rock"
 
             sampler2D _RockTex, _SedimentTex, _FractureTex, _DigMask;
             float4 _DigMask_TexelSize, _ClipRect, _ThinCoverArea;
+            float _OuterEdgeRoughness;
             half _SedimentAmount, _FractureWidth, _ThinCover;
 
             struct Attributes
@@ -96,6 +98,32 @@ Shader "Paleontology/UI/Layered Rock"
                             lerp(Hash(i + float2(0, 1)), Hash(i + 1), f.x), f.y);
             }
 
+            half OuterEdgeCoverage(float2 uv, float2 localPosition)
+            {
+                if (_OuterEdgeRoughness <= 0.0)
+                    return 1.0;
+
+                // Recover the size of the UI rectangle in Canvas units at any zoom.
+                float2 pixelSize = fwidth(localPosition);
+                float2 layerSize = pixelSize / max(fwidth(uv), 0.000001);
+                float2 cellSize = layerSize * _DigMask_TexelSize.xy;
+                float2 inset = min(_OuterEdgeRoughness, 0.25 * cellSize);
+                float2 blendWidth = max(0.001, min(pixelSize, 0.25 * cellSize));
+                float2 fromMin = uv * layerSize;
+                float2 fromMax = (1.0 - uv) * layerSize;
+                if (all(min(fromMin, fromMax) > inset + blendWidth))
+                    return 1.0;
+
+                // Trim the four outside edges while leaving the digging grid in place.
+                float2 edgePosition = fromMin / 73.0;
+                float2 minNoise = float2(Noise(float2(edgePosition.y, 4.2)), Noise(float2(edgePosition.x, 8.6)));
+                float2 maxNoise = float2(Noise(float2(edgePosition.y, 16.8)), Noise(float2(edgePosition.x, 21.3)));
+                float2 distance = min(fromMin - inset * saturate(1.6 * minNoise - 0.3),
+                                      fromMax - inset * saturate(1.6 * maxNoise - 0.3));
+                float2 coverage = smoothstep(-0.5 * blendWidth, 0.5 * blendWidth, distance);
+                return min(coverage.x, coverage.y);
+            }
+
             fixed4 Frag(Interpolators input) : SV_Target
             {
                 float2 uv = input.uv;
@@ -126,7 +154,7 @@ Shader "Paleontology/UI/Layered Rock"
                 float2 offsetFromFinds = (uv - _ThinCoverArea.xy) / max(_ThinCoverArea.zw, 0.001);
                 half nearFinds = 1.0 - smoothstep(0.42, 1.0, dot(offsetFromFinds, offsetFromFinds));
                 half thinness = (1.0 - smoothstep(0.22, 0.55, patches)) * nearFinds;
-                half coverage = input.color.a * (1.0 - _ThinCover * thinness);
+                half coverage = input.color.a * (1.0 - _ThinCover * thinness) * OuterEdgeCoverage(uv, input.localPosition);
                 half opacity = max(fracture, shadow) * coverage;
                 #ifdef UNITY_UI_CLIP_RECT
                 opacity *= UnityGet2DClipping(input.localPosition, _ClipRect);
