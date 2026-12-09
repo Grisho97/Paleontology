@@ -52,7 +52,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1b026765ccb149f59cb281498e8279b5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.PuzzleFinishController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.PuzzleFinishController
 --- !u!1 &3193037767337175330
 GameObject:
   m_ObjectHideFlags: 0
@@ -100,7 +100,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 2797880685989087092}
   parentBone: {fileID: 8983647880641415774}
 --- !u!1 &3890006692356989572
@@ -150,7 +150,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 1396013109277399350}
   parentBone: {fileID: 2260715252190359510}
 --- !u!1 &5765269406338183418
@@ -200,7 +200,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 3946763780238988335}
   parentBone: {fileID: 8983647880641415774}
 --- !u!1 &200000000
@@ -288,7 +288,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 954b95b615514170a12b19ad16b01926, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneMover
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
 --- !u!1 &200000005
@@ -338,7 +338,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 8646281163310915021}
   parentBone: {fileID: 9001870290097641216}
 --- !u!1 &200000100
@@ -428,7 +428,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 954b95b615514170a12b19ad16b01926, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneMover
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
 --- !u!1 &200000105
@@ -478,7 +478,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 6346515038451332564}
   parentBone: {fileID: 8983647880641415774}
 --- !u!1 &200000200
@@ -566,7 +566,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 954b95b615514170a12b19ad16b01926, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneMover
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
 --- !u!1 &200000205
@@ -616,7 +616,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 6158396932842679545}
   parentBone: {fileID: 3716862163660279600}
 --- !u!1 &200000300
@@ -704,7 +704,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 954b95b615514170a12b19ad16b01926, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneMover
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
 --- !u!1 &200000305
@@ -754,7 +754,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 3928543830243985777}
   parentBone: {fileID: 1313907769463322363}
 --- !u!1 &200000400
@@ -843,7 +843,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 954b95b615514170a12b19ad16b01926, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneMover
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
 --- !u!1 &200000405
@@ -893,6 +893,6 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2ee29a72bd457d8fc28f2dec111ef5, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.BoneConnector
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneConnector
   matchigPoint: {fileID: 8771986895604534303}
   parentBone: {fileID: 2260715252190359510}

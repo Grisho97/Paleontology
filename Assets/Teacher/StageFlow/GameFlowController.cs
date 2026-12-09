@@ -1,21 +1,7 @@
-using System;
 using UnityEngine;
 
-namespace Teacher
+namespace Teacher.StageFlow
 {
-    [Serializable]
-    public class AnimalRoundData
-    {
-        public PuzzleFinishController SkeletonPrefab;
-        public Texture2D Illustration;
-        public string AnimalName;
-        public string ScientificName;
-        [TextArea] public string Description;
-        [TextArea] public string Habitat;
-        [TextArea] public string Diet;
-        [TextArea] public string DistinctiveFeature;
-    }
-
     public class GameFlowController : MonoBehaviour
     {
         private enum Stage
@@ -32,9 +18,10 @@ namespace Teacher
         [SerializeField] private AssemblyStageController assemblyStage;
         [SerializeField] private IdentificationPanel identificationPanel;
         [SerializeField] private AnimalInfoPanel animalInfoPanel;
-        [SerializeField] private AnimalRoundData animal;
+        [SerializeField] private AnimalData animal;
 
         private Stage currentStage = Stage.Start;
+        private AnimalData currentAnimal;
 
         private void OnEnable()
         {
@@ -66,10 +53,23 @@ namespace Teacher
             if (currentStage != Stage.Start && currentStage != Stage.AnimalInfo)
                 return;
 
+            if (animal == null || animal.SkeletonPrefab == null)
+            {
+                Debug.LogError("Назначьте карточку животного с префабом скелета.", this);
+                return;
+            }
+
+            if (!identificationPanel.CanShow(animal))
+            {
+                Debug.LogError("Проверьте варианты ответа в карточке и номер правильного ответа.", animal);
+                return;
+            }
+
+            currentAnimal = animal;
             currentStage = Stage.Excavation;
             startStage.End();
             animalInfoPanel.End();
-            assemblyStage.PrepareSkeleton(animal.SkeletonPrefab);
+            assemblyStage.PrepareSkeleton(currentAnimal.SkeletonPrefab);
             excavationStage.Begin();
         }
 
@@ -90,7 +90,7 @@ namespace Teacher
 
             currentStage = Stage.Identification;
             assemblyStage.End();
-            identificationPanel.Begin();
+            identificationPanel.Begin(currentAnimal);
         }
 
         private void ShowAnimalInfo()
@@ -100,7 +100,7 @@ namespace Teacher
 
             currentStage = Stage.AnimalInfo;
             identificationPanel.End();
-            animalInfoPanel.Begin(animal);
+            animalInfoPanel.Begin(currentAnimal);
         }
     }
 }

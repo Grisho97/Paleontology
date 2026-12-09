@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79657bf103454d8cadaf2b0dc43ad226, type: 3}
+  m_Name: Mammoth
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.AnimalData
+  animalName: "Шерстистый мамонт"
+  scientificName: Mammuthus primigenius
+  illustration: {fileID: 2800000, guid: caa3e189009e25c4abc1e5f48af89fd7, type: 3}
+  description: "Вымерший родственник слонов. Густая шерсть помогала ему переносить холод."
+  habitat: "В ледниковую эпоху населял холодные степи Евразии и Северной Америки."
+  diet: "Питался в основном злаками и другими травами."
+  distinctiveFeature: "Изогнутые бивни мамонта — это удлинённые резцы."
+  question: "Чей это скелет?"
+  answers:
+  - "Слон"
+  - "Мамонт"
+  - "Шерстистый носорог"
+  correctAnswerIndex: 1
+  hint: "Присмотритесь к длинным изогнутым бивням."
+  skeletonPrefab: {fileID: 11400000, guid: e3986590570f4b65be8cbd26deab611a, type: 3}

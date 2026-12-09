@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Teacher
+namespace Teacher.StageFlow.Mechanics
 {
     public class LayerGridController : MonoBehaviour
     {
@@ -10,7 +10,7 @@ namespace Teacher
         [SerializeField, Range(1f, 100f)] private float autoClearPercent;
         [SerializeField] private RectTransform brushPrefab;
         [SerializeField] private RectTransform rawsParent;
-        [SerializeField] private PikedTool pikedTool1;
+        [SerializeField] private ExcavationTool pikedTool1;
 
         private RectTransform brush;
         private RawImage[] tiles;
@@ -43,7 +43,7 @@ namespace Teacher
             brush.gameObject.SetActive(false);
         }
 
-        public void OnClick(Vector2 position, PikedTool tool)
+        public void OnClick(Vector2 position, ExcavationTool tool)
         {
             if (IsFinished || tool != pikedTool1)
                 return;

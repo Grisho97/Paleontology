@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Teacher
+namespace Teacher.StageFlow.Mechanics
 {
     public class BoneConnector : MonoBehaviour
     {

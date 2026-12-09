@@ -2,14 +2,14 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace Teacher
+namespace Teacher.StageFlow
 {
     public class ExcavationStageController : MonoBehaviour
     {
         [SerializeField] private GameObject excavationScreen;
         [SerializeField] private GameObject puzzleScreen;
-        [SerializeField] private ClickInput clickInput;
-        [SerializeField] private LayersSequence layersSequence;
+        [SerializeField] private Mechanics.ClickInput clickInput;
+        [SerializeField] private Mechanics.LayersSequence layersSequence;
         [SerializeField] private TMP_Text instruction;
 
         public event Action Finished;
@@ -29,10 +29,15 @@ namespace Teacher
             puzzleScreen.SetActive(true);
             // Сначала включаем экран, чтобы Awake каждого слоя запомнил его ячейки.
             excavationScreen.SetActive(true);
-            layersSequence.ResetLayers();
-            clickInput.Begin();
+            ResetExcavation();
             instruction.text = "Выберите инструмент и проводите по породе.";
             instruction.gameObject.SetActive(true);
+        }
+
+        public void ResetExcavation()
+        {
+            layersSequence.ResetLayers();
+            clickInput.Begin();
         }
 
         public void End()

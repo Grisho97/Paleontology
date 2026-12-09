@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace Teacher
+namespace Teacher.StageFlow.Mechanics
 {
     public class BoneMover : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
     {

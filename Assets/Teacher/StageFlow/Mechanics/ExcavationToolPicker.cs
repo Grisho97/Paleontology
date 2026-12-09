@@ -1,15 +1,23 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Teacher
+namespace Teacher.StageFlow.Mechanics
 {
+    public enum ExcavationTool
+    {
+        Empty,
+        Brush,
+        Shovel,
+        Pickaxe
+    }
+
     public class ExcavationToolPicker : MonoBehaviour
     {
         [SerializeField] private Button brushButton;
         [SerializeField] private Button shovelButton;
         [SerializeField] private Button pickaxeButton;
 
-        public PikedTool SelectedTool { get; private set; } = PikedTool.Empty;
+        public ExcavationTool SelectedTool { get; private set; } = ExcavationTool.Empty;
 
         private void OnEnable()
         {
@@ -27,22 +35,22 @@ namespace Teacher
 
         public void ClearSelection()
         {
-            SelectedTool = PikedTool.Empty;
+            SelectedTool = ExcavationTool.Empty;
         }
 
         private void SelectBrush()
         {
-            SelectedTool = PikedTool.Brush;
+            SelectedTool = ExcavationTool.Brush;
         }
 
         private void SelectShovel()
         {
-            SelectedTool = PikedTool.Shovel;
+            SelectedTool = ExcavationTool.Shovel;
         }
 
         private void SelectPickaxe()
         {
-            SelectedTool = PikedTool.Pickaxe;
+            SelectedTool = ExcavationTool.Pickaxe;
         }
     }
 }

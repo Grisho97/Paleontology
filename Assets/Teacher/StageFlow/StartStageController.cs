@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Teacher
+namespace Teacher.StageFlow
 {
     public class StartStageController : MonoBehaviour
     {

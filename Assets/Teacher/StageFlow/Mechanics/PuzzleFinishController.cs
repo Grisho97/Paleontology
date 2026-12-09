@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Teacher
+namespace Teacher.StageFlow.Mechanics
 {
     public class PuzzleFinishController : MonoBehaviour
     {

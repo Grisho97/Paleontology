@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-namespace Teacher
+namespace Teacher.StageFlow.Mechanics
 {
     public class ClickInput : MonoBehaviour
     {

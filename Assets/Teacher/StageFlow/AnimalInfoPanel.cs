@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Teacher
+namespace Teacher.StageFlow
 {
     public class AnimalInfoPanel : MonoBehaviour
     {
@@ -28,7 +28,7 @@ namespace Teacher
             continueButton.onClick.RemoveListener(ContinueRound);
         }
 
-        public void Begin(AnimalRoundData animal)
+        public void Begin(AnimalData animal)
         {
             animalName.text = animal.AnimalName;
             scientificName.text = animal.ScientificName;

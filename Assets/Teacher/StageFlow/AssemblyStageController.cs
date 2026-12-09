@@ -1,8 +1,9 @@
 using System;
+using Teacher.StageFlow.Mechanics;
 using TMPro;
 using UnityEngine;
 
-namespace Teacher
+namespace Teacher.StageFlow
 {
     public class AssemblyStageController : MonoBehaviour
     {

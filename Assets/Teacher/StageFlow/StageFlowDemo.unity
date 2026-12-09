@@ -818,7 +818,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0428\u0435\u0440\u0441\u0442\u0438\u0441\u0442\u044B\u0439 \u043C\u0430\u043C\u043E\u043D\u0442"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -1531,11 +1531,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: d5730e6ae3894bcfa01b318be497a97f, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1260
+      value: 1290
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: d5730e6ae3894bcfa01b318be497a97f, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 840
+      value: 700
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: d5730e6ae3894bcfa01b318be497a97f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1567,11 +1567,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: d5730e6ae3894bcfa01b318be497a97f, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -547
+      value: -600
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: d5730e6ae3894bcfa01b318be497a97f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 363
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: d5730e6ae3894bcfa01b318be497a97f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1636,11 +1636,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: ac5e3e07ac2946118b4aabc7897b0df3, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1260
+      value: 1290
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: ac5e3e07ac2946118b4aabc7897b0df3, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 840
+      value: 700
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: ac5e3e07ac2946118b4aabc7897b0df3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1672,11 +1672,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: ac5e3e07ac2946118b4aabc7897b0df3, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -547
+      value: -600
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: ac5e3e07ac2946118b4aabc7897b0df3, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 363
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: ac5e3e07ac2946118b4aabc7897b0df3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1989,7 +1989,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412 \u043B\u0435\u0434\u043D\u0438\u043A\u043E\u0432\u0443\u044E \u044D\u043F\u043E\u0445\u0443 \u043D\u0430\u0441\u0435\u043B\u044F\u043B \u0445\u043E\u043B\u043E\u0434\u043D\u044B\u0435 \u0441\u0442\u0435\u043F\u0438 \u0415\u0432\u0440\u0430\u0437\u0438\u0438 \u0438 \u0421\u0435\u0432\u0435\u0440\u043D\u043E\u0439 \u0410\u043C\u0435\u0440\u0438\u043A\u0438."
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -2157,7 +2157,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 488222496acca4e4bbc86fd76687f432, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.AnimalInfoPanel
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.AnimalInfoPanel
   animalName: {fileID: 354111543}
   scientificName: {fileID: 1282283322}
   illustration: {fileID: 1556127847}
@@ -2482,6 +2482,7 @@ RectTransform:
   - {fileID: 109671808}
   - {fileID: 234738116}
   - {fileID: 1137852377}
+  - {fileID: 146221432}
   m_Father: {fileID: 1672650947}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2546,7 +2547,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0428\u0435\u0440\u0441\u0442\u0438\u0441\u0442\u044B\u0439 \u043D\u043E\u0441\u043E\u0440\u043E\u0433"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -2776,8 +2777,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1403097781}
-  - {fileID: 598058821}
   - {fileID: 1507601937}
+  - {fileID: 598058821}
   m_Father: {fileID: 992526430}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -2828,7 +2829,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6ed016ddd0da4f9fa7d58c01151b73f6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.ClickInput
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.ClickInput
   toolSelecter: {fileID: 1602072475}
   layersSequence: {fileID: 1392575499}
 --- !u!1 &1172879569
@@ -2877,7 +2878,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 294d88fcb1d647c09e24ce1be24673e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.LayerGridController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.LayerGridController
   radius: 100
   autoClearPercent: 1
   brushPrefab: {fileID: 2054115926571426540, guid: a45f0a08928b4fb89575ca479b72034c, type: 3}
@@ -2929,7 +2930,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9dce2bc302ea4eb7879dd9f45d123823, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StartStageController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.StartStageController
   startScreen: {fileID: 292878818}
 --- !u!1 &1243955307
 GameObject:
@@ -2988,7 +2989,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041F\u0438\u0442\u0430\u043B\u0441\u044F \u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u043C \u0437\u043B\u0430\u043A\u0430\u043C\u0438 \u0438 \u0434\u0440\u0443\u0433\u0438\u043C\u0438 \u0442\u0440\u0430\u0432\u0430\u043C\u0438."
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -3125,7 +3126,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0427\u0435\u0439 \u044D\u0442\u043E \u0441\u043A\u0435\u043B\u0435\u0442?"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -3262,7 +3263,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Mammuthus primigenius
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -3463,10 +3464,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 86f5cbff42dd4feeb254cda33cbf8f8a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.LayersSequence
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.LayersSequence
   layers:
-  - {fileID: 1507601938}
   - {fileID: 1172964546}
+  - {fileID: 1507601938}
   - {fileID: 1403097782}
 --- !u!1001 &1403097780
 PrefabInstance:
@@ -3510,11 +3511,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: 2b825c2dc6f74065a8cd9d815c3a5e42, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1260
+      value: 1290
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: 2b825c2dc6f74065a8cd9d815c3a5e42, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 840
+      value: 700
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: 2b825c2dc6f74065a8cd9d815c3a5e42, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3546,11 +3547,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: 2b825c2dc6f74065a8cd9d815c3a5e42, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -547
+      value: -600
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: 2b825c2dc6f74065a8cd9d815c3a5e42, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 363
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 4172781918821773822, guid: 2b825c2dc6f74065a8cd9d815c3a5e42, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3589,7 +3590,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 294d88fcb1d647c09e24ce1be24673e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.LayerGridController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.LayerGridController
   radius: 50
   autoClearPercent: 1
   brushPrefab: {fileID: 2054115926571426540, guid: a45f0a08928b4fb89575ca479b72034c, type: 3}
@@ -3652,7 +3653,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041C\u0430\u043C\u043E\u043D\u0442"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -3861,7 +3862,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u041F\u0440\u0438\u0441\u043C\u043E\u0442\u0440\u0438\u0442\u0435\u0441\u044C \u043A \u0434\u043B\u0438\u043D\u043D\u044B\u043C \u0438\u0437\u043E\u0433\u043D\u0443\u0442\u044B\u043C \u0431\u0438\u0432\u043D\u044F\u043C."
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -3957,7 +3958,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 294d88fcb1d647c09e24ce1be24673e6, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.LayerGridController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.LayerGridController
   radius: 75
   autoClearPercent: 1
   brushPrefab: {fileID: 2054115926571426540, guid: a45f0a08928b4fb89575ca479b72034c, type: 3}
@@ -4035,7 +4036,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: caa3e189009e25c4abc1e5f48af89fd7, type: 3}
+  m_Texture: {fileID: 0}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -4230,7 +4231,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 58fe1c5fddfb4564aee7a70b318c7b93, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.ExcavationToolPicker
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.ExcavationToolPicker
   brushButton: {fileID: 442292039}
   shovelButton: {fileID: 109671809}
   pickaxeButton: {fileID: 234738117}
@@ -4831,7 +4832,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0421\u043B\u043E\u043D"
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -5101,13 +5102,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b62fa23ffbe1e61499a26ea9caf6a414, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.IdentificationPanel
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.IdentificationPanel
+  question: {fileID: 1250641673}
   hint: {fileID: 1489355597}
   answerButtons:
   - {fileID: 1065700097}
   - {fileID: 580745137}
   - {fileID: 1730580094}
-  correctAnswerButton: {fileID: 580745137}
   revealAnswerButton: {fileID: 556946029}
   wrongAnswerColor: {r: 0.6117647, g: 0.1882353, b: 0.16078432, a: 1}
   correctAnswerColor: {r: 0.1490196, g: 0.4235294, b: 0.2627451, a: 1}
@@ -5579,7 +5580,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u044B\u043C\u0435\u0440\u0448\u0438\u0439 \u0440\u043E\u0434\u0441\u0442\u0432\u0435\u043D\u043D\u0438\u043A \u0441\u043B\u043E\u043D\u043E\u0432. \u0413\u0443\u0441\u0442\u0430\u044F \u0448\u0435\u0440\u0441\u0442\u044C \u043F\u043E\u043C\u043E\u0433\u0430\u043B\u0430 \u0435\u043C\u0443 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u044C \u0445\u043E\u043B\u043E\u0434."
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -5716,7 +5717,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0418\u0437\u043E\u0433\u043D\u0443\u0442\u044B\u0435 \u0431\u0438\u0432\u043D\u0438 \u043C\u0430\u043C\u043E\u043D\u0442\u0430 \u2014 \u044D\u0442\u043E \u0443\u0434\u043B\u0438\u043D\u0451\u043D\u043D\u044B\u0435 \u0440\u0435\u0437\u0446\u044B."
+  m_text:
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
   m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
@@ -6131,7 +6132,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1238140533}
-        m_TargetAssemblyTypeName: Teacher.StartStageController, Assembly-CSharp
+        m_TargetAssemblyTypeName: Teacher.StageFlow.StartStageController, Assembly-CSharp
         m_MethodName: RequestStart
         m_Mode: 1
         m_Arguments:
@@ -6191,21 +6192,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4910f087cc7a42e9947e527eb8c8c363, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.GameFlowController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.GameFlowController
   startStage: {fileID: 1238140533}
   excavationStage: {fileID: 8130000102}
   assemblyStage: {fileID: 8130000103}
   identificationPanel: {fileID: 1896987520}
   animalInfoPanel: {fileID: 8130000400}
-  animal:
-    SkeletonPrefab: {fileID: 11400000, guid: e3986590570f4b65be8cbd26deab611a, type: 3}
-    Illustration: {fileID: 2800000, guid: caa3e189009e25c4abc1e5f48af89fd7, type: 3}
-    AnimalName: "\u0428\u0435\u0440\u0441\u0442\u0438\u0441\u0442\u044B\u0439 \u043C\u0430\u043C\u043E\u043D\u0442"
-    ScientificName: Mammuthus primigenius
-    Description: "\u0412\u044B\u043C\u0435\u0440\u0448\u0438\u0439 \u0440\u043E\u0434\u0441\u0442\u0432\u0435\u043D\u043D\u0438\u043A \u0441\u043B\u043E\u043D\u043E\u0432. \u0413\u0443\u0441\u0442\u0430\u044F \u0448\u0435\u0440\u0441\u0442\u044C \u043F\u043E\u043C\u043E\u0433\u0430\u043B\u0430 \u0435\u043C\u0443 \u043F\u0435\u0440\u0435\u043D\u043E\u0441\u0438\u0442\u044C \u0445\u043E\u043B\u043E\u0434."
-    Habitat: "\u0412 \u043B\u0435\u0434\u043D\u0438\u043A\u043E\u0432\u0443\u044E \u044D\u043F\u043E\u0445\u0443 \u043D\u0430\u0441\u0435\u043B\u044F\u043B \u0445\u043E\u043B\u043E\u0434\u043D\u044B\u0435 \u0441\u0442\u0435\u043F\u0438 \u0415\u0432\u0440\u0430\u0437\u0438\u0438 \u0438 \u0421\u0435\u0432\u0435\u0440\u043D\u043E\u0439 \u0410\u043C\u0435\u0440\u0438\u043A\u0438."
-    Diet: "\u041F\u0438\u0442\u0430\u043B\u0441\u044F \u0432 \u043E\u0441\u043D\u043E\u0432\u043D\u043E\u043C \u0437\u043B\u0430\u043A\u0430\u043C\u0438 \u0438 \u0434\u0440\u0443\u0433\u0438\u043C\u0438 \u0442\u0440\u0430\u0432\u0430\u043C\u0438."
-    DistinctiveFeature: "\u0418\u0437\u043E\u0433\u043D\u0443\u0442\u044B\u0435 \u0431\u0438\u0432\u043D\u0438 \u043C\u0430\u043C\u043E\u043D\u0442\u0430 \u2014 \u044D\u0442\u043E \u0443\u0434\u043B\u0438\u043D\u0451\u043D\u043D\u044B\u0435 \u0440\u0435\u0437\u0446\u044B."
+  animal: {fileID: 11400000, guid: 724f395bb68f4bdc9be7aa504e981689, type: 2}
 --- !u!114 &8130000102
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6217,7 +6210,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 19f8abcac2084a04a8284bd6d03b8110, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.ExcavationStageController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.ExcavationStageController
   excavationScreen: {fileID: 992526429}
   puzzleScreen: {fileID: 23634099}
   clickInput: {fileID: 1171885646}
@@ -6234,7 +6227,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: da79186713c24414a40babfe3345a0ce, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Teacher.AssemblyStageController
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.AssemblyStageController
   skeletonBoard: {fileID: 1172879570}
   instruction: {fileID: 8130000203}
 --- !u!1 &8130000201
@@ -6772,6 +6765,276 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8130000406}
+  m_CullTransparentMesh: 1
+--- !u!1 &146221431
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 146221432}
+  - component: {fileID: 146221435}
+  - component: {fileID: 146221434}
+  - component: {fileID: 146221433}
+  m_Layer: 5
+  m_Name: Reset
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &146221432
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146221431}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 387912596}
+  m_Father: {fileID: 992526430}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 850, y: -265}
+  m_SizeDelta: {x: 190, y: 44}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &146221433
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146221431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 146221434}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8130000102}
+        m_TargetAssemblyTypeName: Teacher.StageFlow.ExcavationStageController, Assembly-CSharp
+        m_MethodName: ResetExcavation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument:
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &146221434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146221431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &146221435
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 146221431}
+  m_CullTransparentMesh: 1
+--- !u!1 &387912595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 387912596}
+  - component: {fileID: 387912598}
+  - component: {fileID: 387912597}
+  m_Layer: 5
+  m_Name: Text (TMP)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &387912596
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387912595}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 146221432}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &387912597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387912595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: "Сбросить раскопку"
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
+  m_sharedMaterial: {fileID: -6688849646008492084, guid: b88883000f4556d40a524aadcc78d1e5, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4281479730
+  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 20
+  m_fontSizeBase: 20
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 2
+  m_VerticalAlignment: 512
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_characterHorizontalScale: 1
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656bu
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &387912598
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387912595}
   m_CullTransparentMesh: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

@@ -5,7 +5,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Teacher
+namespace Teacher.StageFlow
 {
     [RequireComponent(typeof(CanvasGroup))]
     public class IdentificationPanel : MonoBehaviour
@@ -13,13 +13,14 @@ namespace Teacher
         private const float FadeDuration = 0.3f;
         private const float CorrectAnswerFeedbackDuration = 0.45f;
 
+        [SerializeField] private TMP_Text question;
         [SerializeField] private TMP_Text hint;
         [SerializeField] private List<Button> answerButtons = new();
-        [SerializeField] private Button correctAnswerButton;
         [SerializeField] private Button revealAnswerButton;
         [SerializeField] private Color wrongAnswerColor = new Color32(156, 48, 41, 255);
         [SerializeField] private Color correctAnswerColor = new Color32(38, 108, 67, 255);
 
+        private Button correctAnswerButton;
         private Button highlightedButton;
         private Color originalButtonColor;
         private bool answerAccepted;
@@ -37,12 +38,29 @@ namespace Teacher
             revealAnswerButton.onClick.AddListener(RevealAnswer);
         }
 
-        public void Begin()
+        public bool CanShow(AnimalData animal)
+        {
+            return animal.Answers.Count == answerButtons.Count
+                && animal.CorrectAnswerIndex >= 0
+                && animal.CorrectAnswerIndex < answerButtons.Count;
+        }
+
+        public void Begin(AnimalData animal)
         {
             StopAllCoroutines();
             ClearHighlight();
             answerAccepted = false;
+            question.text = animal.Question;
+            hint.text = animal.Hint;
             hint.gameObject.SetActive(false);
+
+            for (int index = 0; index < answerButtons.Count; index++)
+            {
+                TMP_Text label = answerButtons[index].GetComponentInChildren<TMP_Text>(true);
+                label.text = animal.Answers[index];
+            }
+
+            correctAnswerButton = answerButtons[animal.CorrectAnswerIndex];
 
             // Сбрасываем прозрачность до включения, чтобы панель не мелькнула.
             CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
