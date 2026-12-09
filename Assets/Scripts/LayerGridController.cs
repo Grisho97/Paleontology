@@ -23,6 +23,7 @@ public class LayerGridController : MonoBehaviour
     public void ResetLayer()
     {
         isFinal = false;
+        removedRawsCount = 0;
         foreach(RawImage raw in raws)
         {
             raw.gameObject.SetActive(true);
