@@ -1,8 +1,12 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class GameStagesController : MonoBehaviour
 {
+    [SerializeField]
+    AnimalData animalData;
     [SerializeField]
     StartScreenContntroller startScreenContntroller;
     [SerializeField]
@@ -15,7 +19,7 @@ public class GameStagesController : MonoBehaviour
     InformationStageController informationStageController;
     void OnStartScreenStageEnded()
     {
-        puzzleStageController.InitializeSkeletonPrefab();
+        puzzleStageController.InitializeSkeletonPrefab(animalData.prefab);
         excavationStageController.Begin();
     }
     void OnExcavationStageFinal()
@@ -24,11 +28,11 @@ public class GameStagesController : MonoBehaviour
     }
     void OnPuzzleStageFinale()
     {
-        quizStageController.Begin();
+        quizStageController.Begin(animalData);
     }
     void OnQuizStageEnded()
     {
-        informationStageController.Begin();
+        informationStageController.Begin(animalData);
     }
     void OnInformationStageEnded()
     {
@@ -54,5 +58,20 @@ public class GameStagesController : MonoBehaviour
         puzzleStageController.EndPuzzle -= OnPuzzleStageFinale;
         quizStageController.QuizStageEnded -= OnQuizStageEnded;
         informationStageController.InformationStageEnded -= OnInformationStageEnded;
+    }
+}
+public static class FisherYates
+ {
+    public static void Shuffle<T>(List<T> items)
+    {
+        if (items == null)
+        throw new ArgumentNullException(nameof(items));
+        for (int index = items.Count - 1; index > 0; index--)
+        {
+            int randomIndex = UnityEngine.Random.Range(0, index + 1);
+            T item = items[index];
+            items[index] = items[randomIndex];
+            items[randomIndex] = item;
+        }
     }
 }

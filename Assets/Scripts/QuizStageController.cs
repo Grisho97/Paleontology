@@ -1,9 +1,12 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class QuizStageController : MonoBehaviour
 {
+    [SerializeField]
+    RawImage skeletonImage;
     [SerializeField]
     AnswerHolder answerHolder;
     [SerializeField]
@@ -29,9 +32,10 @@ public class QuizStageController : MonoBehaviour
         }
         canvasGroup.interactable = true;
     }
-    public void Begin()
+    public void Begin(AnimalData animalData)
     {
-        answerHolder.Initialize();
+        skeletonImage.texture = animalData.imageQuiz;
+        answerHolder.Initialize(animalData.answers, animalData.trueAnswer);
         canvasGroup = quizScreen.GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;

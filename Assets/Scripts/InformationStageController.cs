@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -7,6 +8,16 @@ using UnityEngine.UI;
 
 public class InformationStageController : MonoBehaviour
 {
+    [Header("Animal Data")]
+    [SerializeField]
+    TMP_Text title;
+    [SerializeField]
+    TMP_Text howToRecognize;
+    [SerializeField]
+    TMP_Text facts;
+    [SerializeField]
+    RawImage informationImage;
+    [Header("Other")]
     [SerializeField]
     Button nextGameButton;
     [SerializeField]
@@ -26,8 +37,12 @@ public class InformationStageController : MonoBehaviour
         }
         canvasGroup.interactable = true;
     }
-    public void Begin()
+    public void Begin(AnimalData animalData)
     {
+        informationImage.texture = animalData.informationImage;
+        title.text = animalData.animalName;
+        howToRecognize.text = animalData.howToRecognize;
+        facts.text = animalData.facts;
         canvasGroup = informationStageScreen.GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;

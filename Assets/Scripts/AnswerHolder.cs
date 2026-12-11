@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,14 +13,20 @@ public class AnswerHolder : MonoBehaviour
     Button showTrueAnswer;
     [SerializeField]
     Button[] buttons;
-    [SerializeField]
     Button trueAnswer;
     public event Action CorrectAnswer;
-    public void Initialize()
+    public void Initialize(string[] answers, string textTrueAnswer)
     {
-        foreach(Button button in buttons)
+        List<string> listAnwers = answers.ToList();
+        FisherYates.Shuffle(listAnwers);
+        for(int i = 0; i < buttons.Length; i++)
         {
-            button.image.color = Color.white;
+            buttons[i].image.color = Color.white;
+            buttons[i].GetComponentInChildren<TMP_Text>().text = listAnwers[i];
+            if(listAnwers[i] == textTrueAnswer)
+            {
+                trueAnswer = buttons[i];
+            }
         }
         headerText.text = "Кто это?";
     }

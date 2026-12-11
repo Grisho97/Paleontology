@@ -2281,6 +2281,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eaa6f8fb7b17bb349b62d44976992f35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InformationStageController
+  title: {fileID: 921819256}
+  howToRecognize: {fileID: 1120954359}
+  facts: {fileID: 801638596}
+  informationImage: {fileID: 362491017}
   nextGameButton: {fileID: 124465310}
   informationStageScreen: {fileID: 705182748}
   fadeTime: 0.75
@@ -2470,6 +2474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ffa846e2047a6f4e882714d76e16ba9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStagesController
+  animalData: {fileID: 11400000, guid: 8318acbae2df67e42bb5360966efafcf, type: 2}
   startScreenContntroller: {fileID: 1238140533}
   excavationStageController: {fileID: 681718330}
   puzzleStageController: {fileID: 959981100}
@@ -2656,7 +2661,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7f3bdd823648a843a9b7af4b5b1cc1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PuzzleStageController
-  skeletonPrefab: {fileID: 7452272588532289183, guid: a723b3602a748894981cc440af5fc0c4, type: 3}
   skeletonParent: {fileID: 1172879570}
 --- !u!1 &962303950
 GameObject:
@@ -3435,6 +3439,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ddc418dfc3103a7488cfa91c2a0156a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuizStageController
+  skeletonImage: {fileID: 968242558}
   answerHolder: {fileID: 1320607596}
   quizScreen: {fileID: 1320607595}
   fadeTime: 0.75
@@ -3499,7 +3504,6 @@ MonoBehaviour:
   - {fileID: 408963928}
   - {fileID: 1935037815}
   - {fileID: 253088244}
-  trueAnswer: {fileID: 408963928}
 --- !u!225 &1320607597
 CanvasGroup:
   m_ObjectHideFlags: 0

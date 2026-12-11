@@ -5,12 +5,10 @@ public class PuzzleStageController : MonoBehaviour
 {
     BonesHolder bonesHolder;
     [SerializeField]
-    RectTransform skeletonPrefab;
-    [SerializeField]
     RectTransform skeletonParent;
     RectTransform currentSkeleton;
     public event Action EndPuzzle;
-    public void InitializeSkeletonPrefab()
+    public void InitializeSkeletonPrefab(RectTransform skeletonPrefab)
     {
         if(currentSkeleton != null)
         {
