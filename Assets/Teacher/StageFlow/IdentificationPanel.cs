@@ -54,13 +54,7 @@ namespace Teacher.StageFlow
             hint.text = animal.Hint;
             hint.gameObject.SetActive(false);
 
-            for (int index = 0; index < answerButtons.Count; index++)
-            {
-                TMP_Text label = answerButtons[index].GetComponentInChildren<TMP_Text>(true);
-                label.text = animal.Answers[index];
-            }
-
-            correctAnswerButton = answerButtons[animal.CorrectAnswerIndex];
+            ShowAnswers(animal);
 
             // Сбрасываем прозрачность до включения, чтобы панель не мелькнула.
             CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
@@ -68,6 +62,27 @@ namespace Teacher.StageFlow
             canvasGroup.interactable = false;
             gameObject.SetActive(true);
             StartCoroutine(FadeIn(canvasGroup));
+        }
+
+        private void ShowAnswers(AnimalData animal)
+        {
+            int correctAnswerIndex = animal.CorrectAnswerIndex;
+            int correctButtonIndex = UnityEngine.Random.Range(0, answerButtons.Count);
+            correctAnswerButton = answerButtons[correctButtonIndex];
+            correctAnswerButton.GetComponentInChildren<TMP_Text>(true).text = animal.Answers[correctAnswerIndex];
+
+            int nextAnswerIndex = 0;
+            foreach (Button button in answerButtons)
+            {
+                if (button == correctAnswerButton)
+                    continue;
+
+                if (nextAnswerIndex == correctAnswerIndex)
+                    nextAnswerIndex++;
+
+                button.GetComponentInChildren<TMP_Text>(true).text = animal.Answers[nextAnswerIndex];
+                nextAnswerIndex++;
+            }
         }
 
         private IEnumerator FadeIn(CanvasGroup canvasGroup)
