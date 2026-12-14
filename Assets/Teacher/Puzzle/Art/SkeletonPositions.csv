@@ -1,0 +1,12 @@
+sprite,leftPx,topPx,widthPx,heightPx,centerXUnits100PPU,centerYUnits100PPU
+TyrannosaurusRibcage,309,0,569,537,-2.935,1.750
+TyrannosaurusSkull,0,0,402,469,-6.860,2.090
+TyrannosaurusPelvis,649,20,479,519,0.015,1.640
+TyrannosaurusTail,1037,26,737,452,5.185,1.915
+TyrannosaurusLowerLeg,18,459,850,428,-4.440,-2.295
+TyrannosaurusHindleg,863,261,900,626,4.260,-1.305
+SmilodonRibcage,368,0,814,693,0.070,1.655
+SmilodonSkull,0,0,433,603,-5.515,2.105
+SmilodonPelvis,1060,0,476,464,5.300,2.800
+SmilodonForelegs,0,322,816,702,-3.600,-1.610
+SmilodonHindlegs,789,323,747,701,3.945,-1.615
