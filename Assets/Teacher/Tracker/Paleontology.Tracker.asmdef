@@ -1,0 +1,9 @@
+{
+    "name": "Paleontology.Tracker",
+    "rootNamespace": "Paleontology.Tracker",
+    "references": [
+        "Unity.InputSystem",
+        "UnityEngine.UI",
+        "Unity.TextMeshPro"
+    ]
+}
