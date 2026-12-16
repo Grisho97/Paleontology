@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Teacher.StageFlow
 {
-    public class AnimalInfoPanel : MonoBehaviour
+    public class AnimalInfoPanel : MonoBehaviour, IGameState
     {
         [SerializeField] private TMP_Text animalName;
         [SerializeField] private TMP_Text scientificName;
@@ -15,6 +15,8 @@ namespace Teacher.StageFlow
         [SerializeField] private TMP_Text diet;
         [SerializeField] private TMP_Text distinctiveFeature;
         [SerializeField] private Button continueButton;
+
+        private AnimalData animal;
 
         public event Action Finished;
 
@@ -28,7 +30,12 @@ namespace Teacher.StageFlow
             continueButton.onClick.RemoveListener(ContinueRound);
         }
 
-        public void Begin(AnimalData animal)
+        public void SetAnimal(AnimalData data)
+        {
+            animal = data;
+        }
+
+        public void Enter()
         {
             animalName.text = animal.AnimalName;
             scientificName.text = animal.ScientificName;
@@ -40,7 +47,7 @@ namespace Teacher.StageFlow
             gameObject.SetActive(true);
         }
 
-        public void End()
+        public void Exit()
         {
             gameObject.SetActive(false);
         }

@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Teacher.StageFlow
 {
-    public class AssemblyStageController : MonoBehaviour
+    public class AssemblyStageController : MonoBehaviour, IGameState
     {
         [SerializeField] private RectTransform skeletonBoard;
         [SerializeField] private TMP_Text instruction;
@@ -41,20 +41,20 @@ namespace Teacher.StageFlow
                 currentSkeleton.Finished += OnPuzzleFinished;
         }
 
-        public void Begin()
+        public void Enter()
         {
             currentSkeleton.SetMovementEnabled(true);
             instruction.text = "Перетащите части скелета, чтобы соединить их.";
         }
 
-        public void End()
+        public void Exit()
         {
             currentSkeleton.SetMovementEnabled(false);
-            instruction.text = "Скелет собран!";
         }
 
         private void OnPuzzleFinished()
         {
+            instruction.text = "Скелет собран!";
             Finished?.Invoke();
         }
     }

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 namespace Teacher.StageFlow
 {
     [RequireComponent(typeof(CanvasGroup))]
-    public class IdentificationPanel : MonoBehaviour
+    public class IdentificationPanel : MonoBehaviour, IGameState
     {
         private const float FadeDuration = 0.3f;
         private const float CorrectAnswerFeedbackDuration = 0.45f;
@@ -21,6 +21,7 @@ namespace Teacher.StageFlow
         [SerializeField] private Color wrongAnswerColor = new Color32(156, 48, 41, 255);
         [SerializeField] private Color correctAnswerColor = new Color32(38, 108, 67, 255);
 
+        private AnimalData animal;
         private Button correctAnswerButton;
         private Button highlightedButton;
         private Color originalButtonColor;
@@ -44,9 +45,13 @@ namespace Teacher.StageFlow
             return animal.Answers.Count == answerButtons.Count;
         }
 
-        public void Begin(AnimalData animal)
+        public void SetAnimal(AnimalData data)
         {
-            StopAllCoroutines();
+            animal = data;
+        }
+
+        public void Enter()
+        {
             ClearHighlight();
             answerAccepted = false;
             skeletonImage.texture = animal.SkeletonImage;
@@ -56,7 +61,7 @@ namespace Teacher.StageFlow
             hint.text = animal.Hint;
             hint.gameObject.SetActive(false);
 
-            ShowAnswers(animal);
+            ShowAnswers();
 
             // Сбрасываем прозрачность до включения, чтобы панель не мелькнула.
             CanvasGroup canvasGroup = GetComponent<CanvasGroup>();
@@ -66,7 +71,7 @@ namespace Teacher.StageFlow
             StartCoroutine(FadeIn(canvasGroup));
         }
 
-        private void ShowAnswers(AnimalData animal)
+        private void ShowAnswers()
         {
             int correctAnswerIndex = animal.CorrectAnswerIndex;
             int correctButtonIndex = UnityEngine.Random.Range(0, answerButtons.Count);
@@ -132,8 +137,11 @@ namespace Teacher.StageFlow
             Finished?.Invoke();
         }
 
-        public void End()
+        public void Exit()
         {
+            // Отменяем и появление панели, и переход после правильного ответа.
+            StopAllCoroutines();
+            GetComponent<CanvasGroup>().interactable = false;
             gameObject.SetActive(false);
         }
 

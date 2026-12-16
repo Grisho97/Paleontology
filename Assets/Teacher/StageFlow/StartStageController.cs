@@ -3,13 +3,13 @@ using UnityEngine;
 
 namespace Teacher.StageFlow
 {
-    public class StartStageController : MonoBehaviour
+    public class StartStageController : MonoBehaviour, IGameState
     {
         [SerializeField] private GameObject startScreen;
 
         public event Action Finished;
 
-        public void Begin()
+        public void Enter()
         {
             startScreen.SetActive(true);
         }
@@ -20,7 +20,7 @@ namespace Teacher.StageFlow
             Finished?.Invoke();
         }
 
-        public void End()
+        public void Exit()
         {
             startScreen.SetActive(false);
         }

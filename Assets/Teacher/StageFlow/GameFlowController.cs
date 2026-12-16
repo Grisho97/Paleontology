@@ -5,15 +5,6 @@ namespace Teacher.StageFlow
 {
     public class GameFlowController : MonoBehaviour
     {
-        private enum Stage
-        {
-            Start,
-            Excavation,
-            Assembly,
-            Identification,
-            AnimalInfo
-        }
-
         [SerializeField] private StartStageController startStage;
         [SerializeField] private ExcavationStageController excavationStage;
         [SerializeField] private AssemblyStageController assemblyStage;
@@ -22,7 +13,7 @@ namespace Teacher.StageFlow
         [SerializeField] private List<AnimalData> animals = new();
 
         private readonly List<AnimalData> remainingAnimals = new();
-        private Stage currentStage = Stage.Start;
+        private IGameState currentState;
         private AnimalData currentAnimal;
 
         private void OnEnable()
@@ -45,9 +36,27 @@ namespace Teacher.StageFlow
 
         private void Start()
         {
-            identificationPanel.End();
-            animalInfoPanel.End();
-            startStage.Begin();
+            // В редакторе панели могут быть открыты для настройки.
+            identificationPanel.Exit();
+            animalInfoPanel.Exit();
+            ChangeState(startStage);
+        }
+
+        private bool IsCurrentState(IGameState state)
+        {
+            return currentState == state;
+        }
+
+        private void ChangeState(IGameState nextState)
+        {
+            if (IsCurrentState(nextState))
+                return;
+
+            if (currentState != null)
+                currentState.Exit();
+
+            currentState = nextState;
+            currentState.Enter();
         }
 
         private void PrepareAnimalQueue()
@@ -90,7 +99,8 @@ namespace Teacher.StageFlow
 
         private void StartRound()
         {
-            if (currentStage != Stage.Start && currentStage != Stage.AnimalInfo)
+            // Проверяем этап до выбора животного, чтобы не пропустить его при повторном нажатии.
+            if (!IsCurrentState(startStage) && !IsCurrentState(animalInfoPanel))
                 return;
 
             if (remainingAnimals.Count == 0)
@@ -104,41 +114,34 @@ namespace Teacher.StageFlow
 
             currentAnimal = remainingAnimals[0];
             remainingAnimals.RemoveAt(0);
-            currentStage = Stage.Excavation;
-            startStage.End();
-            animalInfoPanel.End();
             assemblyStage.PrepareSkeleton(currentAnimal.SkeletonPrefab);
-            excavationStage.Begin();
+            ChangeState(excavationStage);
         }
 
         private void StartAssembly()
         {
-            if (currentStage != Stage.Excavation)
+            if (!IsCurrentState(excavationStage))
                 return;
 
-            currentStage = Stage.Assembly;
-            excavationStage.End();
-            assemblyStage.Begin();
+            ChangeState(assemblyStage);
         }
 
         private void StartIdentification()
         {
-            if (currentStage != Stage.Assembly)
+            if (!IsCurrentState(assemblyStage))
                 return;
 
-            currentStage = Stage.Identification;
-            assemblyStage.End();
-            identificationPanel.Begin(currentAnimal);
+            identificationPanel.SetAnimal(currentAnimal);
+            ChangeState(identificationPanel);
         }
 
         private void ShowAnimalInfo()
         {
-            if (currentStage != Stage.Identification)
+            if (!IsCurrentState(identificationPanel))
                 return;
 
-            currentStage = Stage.AnimalInfo;
-            identificationPanel.End();
-            animalInfoPanel.Begin(currentAnimal);
+            animalInfoPanel.SetAnimal(currentAnimal);
+            ChangeState(animalInfoPanel);
         }
     }
 }

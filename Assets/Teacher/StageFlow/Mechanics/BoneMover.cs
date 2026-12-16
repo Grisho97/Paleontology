@@ -55,8 +55,13 @@ namespace Teacher.StageFlow.Mechanics
         {
             if (pointerId == eventData.pointerId)
             {
-                pointerId = null;
+                CancelDrag();
             }
+        }
+
+        public void CancelDrag()
+        {
+            pointerId = null;
         }
 
         private void TryMatch()
@@ -78,7 +83,7 @@ namespace Teacher.StageFlow.Mechanics
                         member.group = group;
                     }
 
-                    otherBone.pointerId = null;
+                    otherBone.CancelDrag();
                     puzzleFinishController.CheckCompletion(group.Count);
                     return;
                 }

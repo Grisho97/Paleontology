@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Teacher.StageFlow
 {
-    public class ExcavationStageController : MonoBehaviour
+    public class ExcavationStageController : MonoBehaviour, IGameState
     {
         [SerializeField] private GameObject excavationScreen;
         [SerializeField] private GameObject puzzleScreen;
@@ -24,7 +24,7 @@ namespace Teacher.StageFlow
             layersSequence.Finished -= OnLayersFinished;
         }
 
-        public void Begin()
+        public void Enter()
         {
             puzzleScreen.SetActive(true);
             // Сначала включаем экран, чтобы Awake каждого слоя запомнил его ячейки.
@@ -40,7 +40,7 @@ namespace Teacher.StageFlow
             clickInput.Begin();
         }
 
-        public void End()
+        public void Exit()
         {
             clickInput.enabled = false;
             excavationScreen.SetActive(false);
