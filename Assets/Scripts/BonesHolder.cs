@@ -30,7 +30,6 @@ public class BonesHolder : MonoBehaviour
             {
                 bone.SetIsFinished(false);
             }
-            isFinished = false;
         }
     }
     void OnEnable()

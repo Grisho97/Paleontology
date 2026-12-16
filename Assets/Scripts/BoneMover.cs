@@ -44,6 +44,7 @@ public class BoneMover : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
             }
             secondBone.pointerID = null;
             AnyBoneConnected.Invoke(bone1.connectedPuzzlePeaces.Count);
+            pointerID = null;
             return;
         }
         }

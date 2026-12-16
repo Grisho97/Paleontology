@@ -54,6 +54,7 @@ public class QuizStageController : MonoBehaviour
 
     void OnDisable()
     {
+        StopAllCoroutines();
         answerHolder.CorrectAnswer -= End;
     }
 }

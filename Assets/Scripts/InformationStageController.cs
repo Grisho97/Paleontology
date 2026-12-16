@@ -61,6 +61,6 @@ public class InformationStageController : MonoBehaviour
 
     void OnDisable()
     {
-        
+        nextGameButton.onClick.RemoveListener(End);
     }
 }

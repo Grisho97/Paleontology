@@ -2689,7 +2689,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ffa846e2047a6f4e882714d76e16ba9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStagesController
-  animalData: {fileID: 11400000, guid: 8318acbae2df67e42bb5360966efafcf, type: 2}
+  animalDatas:
+  - {fileID: 11400000, guid: 8318acbae2df67e42bb5360966efafcf, type: 2}
+  - {fileID: 11400000, guid: 24ff7860e46e18144baf183e566b3117, type: 2}
   startScreenContntroller: {fileID: 1238140533}
   excavationStageController: {fileID: 681718330}
   puzzleStageController: {fileID: 959981100}
@@ -4405,6 +4407,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d746158f8b8aeb74dac565f4d61068e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InstrumentSelecter
+  buttonPressedTexture: {fileID: 21300000, guid: 0a44b3efb12ff2e4d95ca44d24d6dd7a, type: 3}
+  buttonDegfaultTexture: {fileID: 21300000, guid: 3a653196e349e9744844d280c91bca26, type: 3}
   brushButton: {fileID: 442292039}
   shovelButton: {fileID: 109671809}
   pickaxeButton: {fileID: 234738117}

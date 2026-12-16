@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0db983aa935ad5746ae59a96b87a9f9c, type: 3}
+  m_Name: Tyrannosaur
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalData
+  prefab: {fileID: 7452272588532289183, guid: 27856656769c00847919a0371b312ffc, type: 3}
+  imageQuiz: {fileID: 2800000, guid: 59d819e180c440c9bf0b6eeddba010ca, type: 3}
+  trueAnswer: "\u0422\u0438\u0440\u0430\u043D\u043E\u0437\u0430\u0432\u0440"
+  answers:
+  - 5
+  - "\u0422\u0438\u0440\u0430\u043D\u043E\u0437\u0430\u0432\u0440"
+  - 6
+  informationImage: {fileID: 2800000, guid: 5df51a9a10164d65b0b21d7d621d98cb, type: 3}
+  animalName: "\u0422\u0438\u0440\u0430\u043D\u043E\u0437\u0430\u0432\u0440"
+  howToRecognize: "\u0444\u044B\u0432\u0430\u0446\u0439\u0443\u043A\u0435\u044B\u0432\u043F\u0430\u0438"
+  facts: "\u0444\u044B\u0432\u0430\u043F\u043A\u0443"
