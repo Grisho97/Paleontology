@@ -20,6 +20,7 @@ MonoBehaviour:
   diet: "Питался в основном злаками и другими травами."
   distinctiveFeature: "Изогнутые бивни мамонта — это удлинённые резцы."
   question: "Чей это скелет?"
+  skeletonImage: {fileID: 2800000, guid: 84adff3f444a0ab4fb9ac122c16d439c, type: 3}
   answers:
   - "Слон"
   - "Мамонт"

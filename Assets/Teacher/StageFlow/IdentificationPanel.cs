@@ -13,6 +13,7 @@ namespace Teacher.StageFlow
         private const float FadeDuration = 0.3f;
         private const float CorrectAnswerFeedbackDuration = 0.45f;
 
+        [SerializeField] private RawImage skeletonImage;
         [SerializeField] private TMP_Text question;
         [SerializeField] private TMP_Text hint;
         [SerializeField] private List<Button> answerButtons = new();
@@ -40,9 +41,7 @@ namespace Teacher.StageFlow
 
         public bool CanShow(AnimalData animal)
         {
-            return animal.Answers.Count == answerButtons.Count
-                && animal.CorrectAnswerIndex >= 0
-                && animal.CorrectAnswerIndex < answerButtons.Count;
+            return animal.Answers.Count == answerButtons.Count;
         }
 
         public void Begin(AnimalData animal)
@@ -50,6 +49,9 @@ namespace Teacher.StageFlow
             StopAllCoroutines();
             ClearHighlight();
             answerAccepted = false;
+            skeletonImage.texture = animal.SkeletonImage;
+            skeletonImage.GetComponent<AspectRatioFitter>().aspectRatio =
+                (float)animal.SkeletonImage.width / animal.SkeletonImage.height;
             question.text = animal.Question;
             hint.text = animal.Hint;
             hint.gameObject.SetActive(false);

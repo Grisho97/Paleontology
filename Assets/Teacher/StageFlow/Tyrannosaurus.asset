@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79657bf103454d8cadaf2b0dc43ad226, type: 3}
+  m_Name: Tyrannosaurus
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.AnimalData
+  animalName: "Тираннозавр"
+  scientificName: Tyrannosaurus rex
+  illustration: {fileID: 2800000, guid: 5df51a9a10164d65b0b21d7d621d98cb, type: 3}
+  description: "Крупный хищный динозавр. Он ходил на двух ногах и обладал мощными челюстями."
+  habitat: "Жил на западе Северной Америки 68–66 миллионов лет назад."
+  diet: "Питался мясом других динозавров."
+  distinctiveFeature: "На каждой короткой передней лапе было всего два пальца."
+  skeletonImage: {fileID: 2800000, guid: 59d819e180c440c9bf0b6eeddba010ca, type: 3}
+  question: "Чей это скелет?"
+  answers:
+  - "Трицератопс"
+  - "Стегозавр"
+  - "Тираннозавр"
+  correctAnswerIndex: 2
+  hint: "Сравните огромную голову и совсем короткие передние лапы."
+  skeletonPrefab: {fileID: 11400000, guid: a2fc49ece7fd41c2b241d9b8cb561baf, type: 3}

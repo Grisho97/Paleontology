@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 79657bf103454d8cadaf2b0dc43ad226, type: 3}
+  m_Name: Smilodon
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.AnimalData
+  animalName: "Смилодон"
+  scientificName: Smilodon fatalis
+  illustration: {fileID: 2800000, guid: 6e8a52750dfa4a3bbe29b9c06055be63, type: 3}
+  description: "Саблезубая кошка с коротким хвостом и мощными передними лапами."
+  habitat: "В ледниковую эпоху обитал в том числе на западе Северной Америки."
+  diet: "Охотился из засады на крупных травоядных."
+  distinctiveFeature: "Длинные верхние клыки по форме напоминали сабли."
+  skeletonImage: {fileID: 2800000, guid: 42daacac51bd483e8b64eebf49e947a3, type: 3}
+  question: "Чей это скелет?"
+  answers:
+  - "Лев"
+  - "Смилодон"
+  - "Волк"
+  correctAnswerIndex: 1
+  hint: "Посмотрите, как далеко верхние клыки выступают за нижнюю челюсть."
+  skeletonPrefab: {fileID: 11400000, guid: 8373d70893234896a2376342b4a1d1b4, type: 3}
