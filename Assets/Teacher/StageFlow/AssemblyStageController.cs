@@ -1,18 +1,15 @@
-using System;
 using Teacher.StageFlow.Mechanics;
 using TMPro;
 using UnityEngine;
 
 namespace Teacher.StageFlow
 {
-    public class AssemblyStageController : MonoBehaviour, IGameState
+    public class AssemblyStageController : GameState
     {
         [SerializeField] private RectTransform skeletonBoard;
         [SerializeField] private TMP_Text instruction;
 
         private PuzzleFinishController currentSkeleton;
-
-        public event Action Finished;
 
         private void OnEnable()
         {
@@ -26,28 +23,28 @@ namespace Teacher.StageFlow
                 currentSkeleton.Finished -= OnPuzzleFinished;
         }
 
-        public void PrepareSkeleton(PuzzleFinishController skeletonPrefab)
+        public override void Prepare(AnimalData animal)
         {
             if (currentSkeleton != null)
             {
                 currentSkeleton.Finished -= OnPuzzleFinished;
-                // Destroy happens at the end of the frame. Hide the old bones immediately.
+                // Destroy удалит объект в конце кадра, поэтому сразу прячем старые кости.
                 currentSkeleton.gameObject.SetActive(false);
                 Destroy(currentSkeleton.gameObject);
             }
 
-            currentSkeleton = Instantiate(skeletonPrefab, skeletonBoard, false);
+            currentSkeleton = Instantiate(animal.SkeletonPrefab, skeletonBoard, false);
             if (isActiveAndEnabled)
                 currentSkeleton.Finished += OnPuzzleFinished;
         }
 
-        public void Enter()
+        public override void Enter()
         {
             currentSkeleton.SetMovementEnabled(true);
             instruction.text = "Перетащите части скелета, чтобы соединить их.";
         }
 
-        public void Exit()
+        public override void Exit()
         {
             currentSkeleton.SetMovementEnabled(false);
         }
@@ -55,7 +52,7 @@ namespace Teacher.StageFlow
         private void OnPuzzleFinished()
         {
             instruction.text = "Скелет собран!";
-            Finished?.Invoke();
+            Finish();
         }
     }
 }

@@ -1,10 +1,9 @@
-using System;
 using TMPro;
 using UnityEngine;
 
 namespace Teacher.StageFlow
 {
-    public class ExcavationStageController : MonoBehaviour, IGameState
+    public class ExcavationStageController : GameState
     {
         [SerializeField] private GameObject excavationScreen;
         [SerializeField] private GameObject puzzleScreen;
@@ -12,19 +11,17 @@ namespace Teacher.StageFlow
         [SerializeField] private Mechanics.LayersSequence layersSequence;
         [SerializeField] private TMP_Text instruction;
 
-        public event Action Finished;
-
         private void OnEnable()
         {
-            layersSequence.Finished += OnLayersFinished;
+            layersSequence.Finished += Finish;
         }
 
         private void OnDisable()
         {
-            layersSequence.Finished -= OnLayersFinished;
+            layersSequence.Finished -= Finish;
         }
 
-        public void Enter()
+        public override void Enter()
         {
             puzzleScreen.SetActive(true);
             // Сначала включаем экран, чтобы Awake каждого слоя запомнил его ячейки.
@@ -40,15 +37,10 @@ namespace Teacher.StageFlow
             clickInput.Begin();
         }
 
-        public void Exit()
+        public override void Exit()
         {
             clickInput.enabled = false;
             excavationScreen.SetActive(false);
-        }
-
-        private void OnLayersFinished()
-        {
-            Finished?.Invoke();
         }
     }
 }

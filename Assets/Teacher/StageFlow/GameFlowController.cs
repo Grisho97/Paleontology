@@ -1,62 +1,112 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Teacher.StageFlow
 {
     public class GameFlowController : MonoBehaviour
     {
-        [SerializeField] private StartStageController startStage;
-        [SerializeField] private ExcavationStageController excavationStage;
-        [SerializeField] private AssemblyStageController assemblyStage;
-        [SerializeField] private IdentificationPanel identificationPanel;
-        [SerializeField] private AnimalInfoPanel animalInfoPanel;
+        [SerializeField] private GameState startStage;
+        [SerializeField] private List<GameState> roundStates = new();
         [SerializeField] private List<AnimalData> animals = new();
 
         private readonly List<AnimalData> remainingAnimals = new();
-        private IGameState currentState;
+        private GameState currentState;
         private AnimalData currentAnimal;
 
         private void OnEnable()
         {
-            startStage.Finished += StartRound;
-            excavationStage.Finished += StartAssembly;
-            assemblyStage.Finished += StartIdentification;
-            identificationPanel.Finished += ShowAnimalInfo;
-            animalInfoPanel.Finished += StartRound;
+            if (currentState != null)
+                currentState.Finished += NextState;
         }
 
         private void OnDisable()
         {
-            startStage.Finished -= StartRound;
-            excavationStage.Finished -= StartAssembly;
-            assemblyStage.Finished -= StartIdentification;
-            identificationPanel.Finished -= ShowAnimalInfo;
-            animalInfoPanel.Finished -= StartRound;
+            if (currentState != null)
+                currentState.Finished -= NextState;
         }
 
         private void Start()
         {
-            // В редакторе панели могут быть открыты для настройки.
-            identificationPanel.Exit();
-            animalInfoPanel.Exit();
-            ChangeState(startStage);
+            if (HasValidStates())
+                ChangeState(startStage);
         }
 
-        private bool IsCurrentState(IGameState state)
+        private bool HasValidStates()
         {
-            return currentState == state;
+            if (startStage == null || roundStates.Count == 0)
+            {
+                Debug.LogError("Назначьте Start Stage и добавьте этапы в Round States.", this);
+                return false;
+            }
+
+            for (int i = 0; i < roundStates.Count; i++)
+            {
+                GameState state = roundStates[i];
+                if (state == null || state == startStage || roundStates.IndexOf(state) != i)
+                {
+                    Debug.LogError($"Проверьте Round States [{i}]. Нужен этап без повторов и без старта.", this);
+                    return false;
+                }
+            }
+
+            return true;
         }
 
-        private void ChangeState(IGameState nextState)
+#if UNITY_EDITOR
+        // На занятии Escape позволяет проверить выход до появления таймера бездействия.
+        private void Update()
         {
-            if (IsCurrentState(nextState))
-                return;
+            if (currentState != null && currentState != startStage &&
+                Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                ChangeState(startStage);
+        }
+#endif
 
+        private void ChangeState(GameState nextState)
+        {
             if (currentState != null)
+            {
+                currentState.Finished -= NextState;
                 currentState.Exit();
+            }
 
             currentState = nextState;
+            currentState.Finished += NextState;
             currentState.Enter();
+        }
+
+        private void NextState()
+        {
+            int nextIndex = roundStates.IndexOf(currentState) + 1;
+            if (currentState == startStage || nextIndex == roundStates.Count)
+            {
+                StartRound();
+                return;
+            }
+
+            ChangeState(roundStates[nextIndex]);
+        }
+
+        private void StartRound()
+        {
+            if (remainingAnimals.Count == 0)
+                PrepareAnimalQueue();
+
+            if (remainingAnimals.Count == 0)
+            {
+                Debug.LogError("Добавьте в Animals хотя бы одну заполненную карточку животного.", this);
+                return;
+            }
+
+            currentAnimal = remainingAnimals[0];
+            remainingAnimals.RemoveAt(0);
+
+            // Скелет должен быть на поле уже под первым слоем породы.
+            foreach (GameState state in roundStates)
+                state.Prepare(currentAnimal);
+
+            ChangeState(roundStates[0]);
         }
 
         private void PrepareAnimalQueue()
@@ -76,11 +126,8 @@ namespace Teacher.StageFlow
                     continue;
                 }
 
-                if (!identificationPanel.CanShow(animal))
-                {
-                    Debug.LogError("Количество кнопок викторины не совпадает с количеством ответов.", identificationPanel);
+                if (!CanStartRound(animal))
                     continue;
-                }
 
                 if (!remainingAnimals.Contains(animal))
                     remainingAnimals.Add(animal);
@@ -97,51 +144,15 @@ namespace Teacher.StageFlow
             }
         }
 
-        private void StartRound()
+        private bool CanStartRound(AnimalData animal)
         {
-            // Проверяем этап до выбора животного, чтобы не пропустить его при повторном нажатии.
-            if (!IsCurrentState(startStage) && !IsCurrentState(animalInfoPanel))
-                return;
-
-            if (remainingAnimals.Count == 0)
-                PrepareAnimalQueue();
-
-            if (remainingAnimals.Count == 0)
+            foreach (GameState state in roundStates)
             {
-                Debug.LogError("Добавьте в Animals хотя бы одну заполненную карточку животного.", this);
-                return;
+                if (!state.CanPrepare(animal))
+                    return false;
             }
 
-            currentAnimal = remainingAnimals[0];
-            remainingAnimals.RemoveAt(0);
-            assemblyStage.PrepareSkeleton(currentAnimal.SkeletonPrefab);
-            ChangeState(excavationStage);
-        }
-
-        private void StartAssembly()
-        {
-            if (!IsCurrentState(excavationStage))
-                return;
-
-            ChangeState(assemblyStage);
-        }
-
-        private void StartIdentification()
-        {
-            if (!IsCurrentState(assemblyStage))
-                return;
-
-            identificationPanel.SetAnimal(currentAnimal);
-            ChangeState(identificationPanel);
-        }
-
-        private void ShowAnimalInfo()
-        {
-            if (!IsCurrentState(identificationPanel))
-                return;
-
-            animalInfoPanel.SetAnimal(currentAnimal);
-            ChangeState(animalInfoPanel);
+            return true;
         }
     }
 }

@@ -1,11 +1,10 @@
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Teacher.StageFlow
 {
-    public class AnimalInfoPanel : MonoBehaviour, IGameState
+    public class AnimalInfoPanel : GameState
     {
         [SerializeField] private TMP_Text animalName;
         [SerializeField] private TMP_Text scientificName;
@@ -18,24 +17,22 @@ namespace Teacher.StageFlow
 
         private AnimalData animal;
 
-        public event Action Finished;
-
         private void OnEnable()
         {
-            continueButton.onClick.AddListener(ContinueRound);
+            continueButton.onClick.AddListener(Finish);
         }
 
         private void OnDisable()
         {
-            continueButton.onClick.RemoveListener(ContinueRound);
+            continueButton.onClick.RemoveListener(Finish);
         }
 
-        public void SetAnimal(AnimalData data)
+        public override void Prepare(AnimalData data)
         {
             animal = data;
         }
 
-        public void Enter()
+        public override void Enter()
         {
             animalName.text = animal.AnimalName;
             scientificName.text = animal.ScientificName;
@@ -47,14 +44,9 @@ namespace Teacher.StageFlow
             gameObject.SetActive(true);
         }
 
-        public void Exit()
+        public override void Exit()
         {
             gameObject.SetActive(false);
-        }
-
-        private void ContinueRound()
-        {
-            Finished?.Invoke();
         }
     }
 }

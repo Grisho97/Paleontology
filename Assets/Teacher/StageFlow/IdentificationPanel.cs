@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -8,7 +7,7 @@ using UnityEngine.UI;
 namespace Teacher.StageFlow
 {
     [RequireComponent(typeof(CanvasGroup))]
-    public class IdentificationPanel : MonoBehaviour, IGameState
+    public class IdentificationPanel : GameState
     {
         private const float FadeDuration = 0.3f;
         private const float CorrectAnswerFeedbackDuration = 0.45f;
@@ -27,8 +26,6 @@ namespace Teacher.StageFlow
         private Color originalButtonColor;
         private bool answerAccepted;
 
-        public event Action Finished;
-
         // Кнопки принадлежат панели. Подписываемся один раз при её создании.
         private void Awake()
         {
@@ -40,17 +37,21 @@ namespace Teacher.StageFlow
             revealAnswerButton.onClick.AddListener(RevealAnswer);
         }
 
-        public bool CanShow(AnimalData animal)
+        public override bool CanPrepare(AnimalData animal)
         {
-            return animal.Answers.Count == answerButtons.Count;
+            if (animal.Answers.Count == answerButtons.Count)
+                return true;
+
+            Debug.LogError("Количество кнопок викторины не совпадает с количеством ответов.", this);
+            return false;
         }
 
-        public void SetAnimal(AnimalData data)
+        public override void Prepare(AnimalData data)
         {
             animal = data;
         }
 
-        public void Enter()
+        public override void Enter()
         {
             ClearHighlight();
             answerAccepted = false;
@@ -134,10 +135,10 @@ namespace Teacher.StageFlow
         private IEnumerator FinishAfterFeedback()
         {
             yield return new WaitForSecondsRealtime(CorrectAnswerFeedbackDuration);
-            Finished?.Invoke();
+            Finish();
         }
 
-        public void Exit()
+        public override void Exit()
         {
             // Отменяем и появление панели, и переход после правильного ответа.
             StopAllCoroutines();
