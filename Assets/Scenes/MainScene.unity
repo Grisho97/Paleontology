@@ -816,7 +816,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0.14, g: 0.075, b: 0.035, a: 0.46}
   m_EffectDistance: {x: 1, y: -5}
@@ -2708,6 +2708,9 @@ MonoBehaviour:
   animalDatas:
   - {fileID: 11400000, guid: 8318acbae2df67e42bb5360966efafcf, type: 2}
   - {fileID: 11400000, guid: 24ff7860e46e18144baf183e566b3117, type: 2}
+  gameStages:
+  - {fileID: 1238140533}
+  - {fileID: 681718330}
   startScreenContntroller: {fileID: 1238140533}
   excavationStageController: {fileID: 681718330}
   puzzleStageController: {fileID: 959981100}
@@ -5985,7 +5988,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cfabb0440166ab443bba8876756fdfa9, type: 3}
-  m_Name: ""
+  m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Shadow
   m_EffectColor: {r: 0.14, g: 0.075, b: 0.035, a: 0.46}
   m_EffectDistance: {x: 2, y: -9}

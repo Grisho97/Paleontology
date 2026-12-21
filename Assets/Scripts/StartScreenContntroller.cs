@@ -4,7 +4,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class StartScreenContntroller : MonoBehaviour
+public class StartScreenContntroller : GameStage
 {
     [SerializeField]
     Button startGameButton;
@@ -12,7 +12,6 @@ public class StartScreenContntroller : MonoBehaviour
     bool anableWaitMode;
     [SerializeField]
     GameObject startScreen;
-    public event Action StartScreenStageEnded;
     IEnumerator DelayedDisapereance()
     {
         yield return new WaitForSeconds(0.75f);
@@ -28,24 +27,25 @@ public class StartScreenContntroller : MonoBehaviour
         if(anableWaitMode)
         StartCoroutine(AnableStartScreen());
     }
-    public void Begin()
-    {
-        startScreen.SetActive(true);
-        startScreen.GetComponent<Animator>().SetTrigger("On");
-    }
-    void End()
-    {
-        startScreen.GetComponent<Animator>().SetTrigger("Off");
-        StartCoroutine(DelayedDisapereance());
-        StartScreenStageEnded.Invoke();
-    }
     void Awake()
     {
-        startGameButton.onClick.AddListener(() => End());
+        startGameButton.onClick.AddListener(() => Finish());
     }
 
     void Update()
     {
         
+    }
+
+    public override void Exit()
+    {
+        startScreen.GetComponent<Animator>().SetTrigger("Off");
+        StartCoroutine(DelayedDisapereance());
+    }
+
+    public override void Enter()
+    {
+        startScreen.SetActive(true);
+        startScreen.GetComponent<Animator>().SetTrigger("On");
     }
 }

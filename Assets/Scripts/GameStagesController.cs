@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 public class GameStagesController : MonoBehaviour
@@ -10,6 +11,8 @@ public class GameStagesController : MonoBehaviour
     List<AnimalData> animalDatas = new();
     List<AnimalData> currentAnimalDatas = new();
     AnimalData animalData;
+    [SerializeField]
+    List<GameStage> gameStages;
     [SerializeField]
     StartScreenContntroller startScreenContntroller;
     [SerializeField]
@@ -20,7 +23,8 @@ public class GameStagesController : MonoBehaviour
     QuizStageController quizStageController;
     [SerializeField]
     InformationStageController informationStageController;
-    void OnStartScreenStageEnded()
+    GameStage currentStage;
+    void InitializeAnimal()
     {
         if(currentAnimalDatas.Count == 0)
         {
@@ -32,8 +36,12 @@ public class GameStagesController : MonoBehaviour
         }
         animalData = currentAnimalDatas[0];
         currentAnimalDatas.RemoveAt(0);
+        foreach(GameStage el in gameStages)
+        {
+            el.PrepareAnimal(animalData);
+        }
         puzzleStageController.InitializeSkeletonPrefab(animalData.prefab);
-        excavationStageController.Begin();
+        ChangeStage(excavationStageController);
     }
     void OnExcavationStageFinal()
     {
@@ -49,25 +57,57 @@ public class GameStagesController : MonoBehaviour
     }
     void OnInformationStageEnded()
     {
-        startScreenContntroller.Begin();
+        startScreenContntroller.Enter();
+    }
+    void Restart()
+    {
+        
+    }
+    void NextStage()
+    {
+        int nextIndex = gameStages.IndexOf(currentStage) + 1;
+        if(nextIndex >= gameStages.Count())
+        {
+            InitializeAnimal();
+        }
+        else
+        {
+            ChangeStage(gameStages[nextIndex]);
+        }
+    }
+    void ChangeStage(GameStage next)
+    {
+        currentStage.Finished -= NextStage;
+        next.Finished += NextStage;
+        currentStage.Exit();
+        currentStage = next;
+        next.Enter();
+    }
+    void Update()
+    {
+        if(Keyboard.current.escapeKey.wasPressedThisFrame == true)
+        {
+            Restart();
+        }
     }
     void Start()
     {
-        startScreenContntroller.Begin();
+        currentStage = gameStages[0];
+        gameStages[0].Enter();
     }
     void OnEnable()
     {
-        startScreenContntroller.StartScreenStageEnded += OnStartScreenStageEnded;
-        excavationStageController.ExcavationStageFinal += OnExcavationStageFinal;
+        startScreenContntroller.Finished += InitializeAnimal;
+        excavationStageController.Finished += OnExcavationStageFinal;
         puzzleStageController.EndPuzzle += OnPuzzleStageFinale;
         quizStageController.QuizStageEnded += OnQuizStageEnded;
-        informationStageController.InformationStageEnded += OnInformationStageEnded;
+        informationStageController.InformationStageEnded += () => ChangeStage(startScreenContntroller);
     }
 
     void OnDisable()
     {
-        startScreenContntroller.StartScreenStageEnded -= OnStartScreenStageEnded;
-        excavationStageController.ExcavationStageFinal -= OnExcavationStageFinal;
+        startScreenContntroller.Finished -= InitializeAnimal;
+        excavationStageController.Finished -= OnExcavationStageFinal;
         puzzleStageController.EndPuzzle -= OnPuzzleStageFinale;
         quizStageController.QuizStageEnded -= OnQuizStageEnded;
         informationStageController.InformationStageEnded -= OnInformationStageEnded;

@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class ExcavationStageController : MonoBehaviour
+public class ExcavationStageController : GameStage
 {
     [SerializeField]
     GameObject bonePuzzleScreen;
@@ -13,13 +13,30 @@ public class ExcavationStageController : MonoBehaviour
     LayersSequence layersSequence;
     [SerializeField]
     ToolSelecter toolSelecter;
-    public event Action ExcavationStageFinal;
     public void Initialize()
     {
         toolSelecter.SetPikedToolInDefault();
         layersSequence.ResetLayers();
     }
-    public void Begin()
+    void Start()
+    {
+        layersSequence.AllLayersFinished += Finish;
+    }
+
+    void OnDestroy()
+    {
+        layersSequence.AllLayersFinished -= Finish;
+    }
+
+    public override void Exit()
+    {
+        gameInterface.SetActive(false);
+        clickInput.enabled = false;
+        layersSequence.enabled = false;
+        toolSelecter.enabled = false;
+    }
+
+    public override void Enter()
     {
         Initialize();
         gameInterface.SetActive(true);
@@ -27,22 +44,5 @@ public class ExcavationStageController : MonoBehaviour
         clickInput.enabled = true;
         layersSequence.enabled = true;
         toolSelecter.enabled = true;
-    }
-    public void End()
-    {
-        gameInterface.SetActive(false);
-        clickInput.enabled = false;
-        layersSequence.enabled = false;
-        toolSelecter.enabled = false;
-        ExcavationStageFinal.Invoke();
-    }
-    void Start()
-    {
-        layersSequence.AllLayersFinished += End;
-    }
-
-    void OnDestroy()
-    {
-        layersSequence.AllLayersFinished -= End;
     }
 }
