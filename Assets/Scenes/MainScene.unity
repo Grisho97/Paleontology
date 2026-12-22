@@ -2711,6 +2711,9 @@ MonoBehaviour:
   gameStages:
   - {fileID: 1238140533}
   - {fileID: 681718330}
+  - {fileID: 959981100}
+  - {fileID: 1251630521}
+  - {fileID: 811777894}
   startScreenContntroller: {fileID: 1238140533}
   excavationStageController: {fileID: 681718330}
   puzzleStageController: {fileID: 959981100}

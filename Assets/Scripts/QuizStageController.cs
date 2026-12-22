@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class QuizStageController : MonoBehaviour
+public class QuizStageController : GameStage
 {
     [SerializeField]
     RawImage skeletonImage;
@@ -14,12 +14,10 @@ public class QuizStageController : MonoBehaviour
     [SerializeField]
     float fadeTime = 0.75f;
     CanvasGroup canvasGroup;
-    public event Action QuizStageEnded;
     IEnumerator WaitForEnd()
     {
         yield return new WaitForSeconds(4f);
         quizScreen.gameObject.SetActive(false);
-        QuizStageEnded.Invoke();
     }
     IEnumerator FadeIn(CanvasGroup canvasGroup)
     {
@@ -32,29 +30,34 @@ public class QuizStageController : MonoBehaviour
         }
         canvasGroup.interactable = true;
     }
-    public void Begin(AnimalData animalData)
+    void OnEnable()
     {
-        skeletonImage.texture = animalData.imageQuiz;
-        answerHolder.Initialize(animalData.answers, animalData.trueAnswer);
+        answerHolder.CorrectAnswer += Exit;
+    }
+
+    void OnDisable()
+    {
+        StopAllCoroutines();
+        answerHolder.CorrectAnswer -= Exit;
+    }
+
+    public override void Exit()
+    {
+        canvasGroup.interactable = false;
+        StartCoroutine(WaitForEnd());
+    }
+
+    public override void Enter()
+    {
         canvasGroup = quizScreen.GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;
         quizScreen.gameObject.SetActive(true);
         StartCoroutine(FadeIn(canvasGroup));
     }
-    void End()
+    public override void PrepareAnimal(AnimalData data)
     {
-        canvasGroup.interactable = false;
-        StartCoroutine(WaitForEnd());
-    }
-    void OnEnable()
-    {
-        answerHolder.CorrectAnswer += End;
-    }
-
-    void OnDisable()
-    {
-        StopAllCoroutines();
-        answerHolder.CorrectAnswer -= End;
+        skeletonImage.texture = data.imageQuiz;
+        answerHolder.Initialize(data.answers, data.trueAnswer);
     }
 }

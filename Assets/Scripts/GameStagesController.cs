@@ -43,22 +43,6 @@ public class GameStagesController : MonoBehaviour
         puzzleStageController.InitializeSkeletonPrefab(animalData.prefab);
         ChangeStage(excavationStageController);
     }
-    void OnExcavationStageFinal()
-    {
-        puzzleStageController.Begin();
-    }
-    void OnPuzzleStageFinale()
-    {
-        quizStageController.Begin(animalData);
-    }
-    void OnQuizStageEnded()
-    {
-        informationStageController.Begin(animalData);
-    }
-    void OnInformationStageEnded()
-    {
-        startScreenContntroller.Enter();
-    }
     void Restart()
     {
         
@@ -77,8 +61,8 @@ public class GameStagesController : MonoBehaviour
     }
     void ChangeStage(GameStage next)
     {
-        currentStage.Finished -= NextStage;
         next.Finished += NextStage;
+        currentStage.Finished -= NextStage;
         currentStage.Exit();
         currentStage = next;
         next.Enter();
@@ -94,22 +78,16 @@ public class GameStagesController : MonoBehaviour
     {
         currentStage = gameStages[0];
         gameStages[0].Enter();
+        gameStages[0].Finished += NextStage;
+        InitializeAnimal();
     }
     void OnEnable()
     {
-        startScreenContntroller.Finished += InitializeAnimal;
-        excavationStageController.Finished += OnExcavationStageFinal;
-        puzzleStageController.EndPuzzle += OnPuzzleStageFinale;
-        quizStageController.QuizStageEnded += OnQuizStageEnded;
-        informationStageController.InformationStageEnded += () => ChangeStage(startScreenContntroller);
+        
     }
 
     void OnDisable()
     {
-        startScreenContntroller.Finished -= InitializeAnimal;
-        excavationStageController.Finished -= OnExcavationStageFinal;
-        puzzleStageController.EndPuzzle -= OnPuzzleStageFinale;
-        quizStageController.QuizStageEnded -= OnQuizStageEnded;
-        informationStageController.InformationStageEnded -= OnInformationStageEnded;
+        
     }
 }

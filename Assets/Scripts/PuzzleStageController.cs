@@ -1,33 +1,22 @@
 using System;
 using UnityEngine;
 
-public class PuzzleStageController : MonoBehaviour
+public class PuzzleStageController : GameStage
 {
     BonesHolder bonesHolder;
     [SerializeField]
     RectTransform skeletonParent;
     RectTransform currentSkeleton;
-    public event Action EndPuzzle;
     public void InitializeSkeletonPrefab(RectTransform skeletonPrefab)
     {
         if(currentSkeleton != null)
         {
-            bonesHolder.PuzzleStageFinal -= End;
+            bonesHolder.PuzzleStageFinal -= Exit;
             Destroy(currentSkeleton.gameObject);
         }
         currentSkeleton = Instantiate(skeletonPrefab, skeletonParent);
         bonesHolder = currentSkeleton.GetComponent<BonesHolder>();
-        bonesHolder.PuzzleStageFinal += End;
-    }
-    public void Begin()
-    {
-        bonesHolder.InitializeFields();
-    }
-    public void End()
-    {
-        bonesHolder.isFinished = true;
-        Debug.Log("Puzzle finished");
-        EndPuzzle.Invoke();
+        bonesHolder.PuzzleStageFinal += Exit;
     }
     void OnEnable()
     {
@@ -37,5 +26,16 @@ public class PuzzleStageController : MonoBehaviour
     void OnDisable()
     {
         
+    }
+
+    public override void Exit()
+    {
+        bonesHolder.isFinished = true;
+        Debug.Log("Puzzle finished");
+    }
+
+    public override void Enter()
+    {
+       bonesHolder.InitializeFields();
     }
 }

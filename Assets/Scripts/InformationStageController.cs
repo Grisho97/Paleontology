@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class InformationStageController : MonoBehaviour
+public class InformationStageController : GameStage
 {
     [Header("Animal Data")]
     [SerializeField]
@@ -25,7 +25,6 @@ public class InformationStageController : MonoBehaviour
     [SerializeField]
     float fadeTime = 0.75f;
     CanvasGroup canvasGroup;
-    public event Action InformationStageEnded;
     IEnumerator FadeIn(CanvasGroup canvasGroup)
     {
         float deltaTime = 0f;
@@ -37,30 +36,34 @@ public class InformationStageController : MonoBehaviour
         }
         canvasGroup.interactable = true;
     }
-    public void Begin(AnimalData animalData)
+    void OnEnable()
     {
-        informationImage.texture = animalData.informationImage;
-        title.text = animalData.animalName;
-        howToRecognize.text = animalData.howToRecognize;
-        facts.text = animalData.facts;
+        nextGameButton.onClick.AddListener(Exit);
+    }
+
+    void OnDisable()
+    {
+        nextGameButton.onClick.RemoveListener(Exit);
+    }
+
+    public override void Exit()
+    {
+        informationStageScreen.gameObject.SetActive(false);
+    }
+
+    public override void Enter()
+    {
         canvasGroup = informationStageScreen.GetComponent<CanvasGroup>();
         canvasGroup.alpha = 0;
         canvasGroup.interactable = false;
         informationStageScreen.gameObject.SetActive(true);
         StartCoroutine(FadeIn(canvasGroup));
     }
-    void End()
+    public override void PrepareAnimal(AnimalData data)
     {
-        informationStageScreen.gameObject.SetActive(false);
-        InformationStageEnded.Invoke();
-    }
-    void OnEnable()
-    {
-        nextGameButton.onClick.AddListener(End);
-    }
-
-    void OnDisable()
-    {
-        nextGameButton.onClick.RemoveListener(End);
+        informationImage.texture = data.informationImage;
+        title.text = data.animalName;
+        howToRecognize.text = data.howToRecognize;
+        facts.text = data.facts;
     }
 }
