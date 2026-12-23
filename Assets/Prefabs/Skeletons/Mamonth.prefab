@@ -110,7 +110,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoneConnector
   matchigPoint: {fileID: 2797880685989087092}
-  parentBone: {fileID: 8983647880641415774}
 --- !u!1 &3890006692356989572
 GameObject:
   m_ObjectHideFlags: 0
@@ -160,7 +159,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoneConnector
   matchigPoint: {fileID: 1396013109277399350}
-  parentBone: {fileID: 2260715252190359510}
 --- !u!1 &5765269406338183418
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,7 +208,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoneConnector
   matchigPoint: {fileID: 3946763780238988335}
-  parentBone: {fileID: 8983647880641415774}
 --- !u!1001 &2063523046657032229
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -293,7 +290,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3973435609957626500, guid: f3112f73eec975748a50ad5743dae135, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -264
+      value: -218
       objectReference: {fileID: 0}
     - target: {fileID: 3973435609957626500, guid: f3112f73eec975748a50ad5743dae135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -587,7 +584,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3973435609957626500, guid: f3112f73eec975748a50ad5743dae135, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 360
+      value: 337
       objectReference: {fileID: 0}
     - target: {fileID: 3973435609957626500, guid: f3112f73eec975748a50ad5743dae135, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -883,7 +880,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3973435609957626500, guid: f3112f73eec975748a50ad5743dae135, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 287
+      value: 154
       objectReference: {fileID: 0}
     - target: {fileID: 3973435609957626500, guid: f3112f73eec975748a50ad5743dae135, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
