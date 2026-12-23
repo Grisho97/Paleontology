@@ -25,17 +25,22 @@ namespace Teacher.StageFlow
 
         public override void Prepare(AnimalData animal)
         {
-            if (currentSkeleton != null)
-            {
-                currentSkeleton.Finished -= OnPuzzleFinished;
-                // Destroy удалит объект в конце кадра, поэтому сразу прячем старые кости.
-                currentSkeleton.gameObject.SetActive(false);
-                Destroy(currentSkeleton.gameObject);
-            }
-
+            DestroySkeleton();
             currentSkeleton = Instantiate(animal.SkeletonPrefab, skeletonBoard, false);
             if (isActiveAndEnabled)
                 currentSkeleton.Finished += OnPuzzleFinished;
+        }
+
+        private void DestroySkeleton()
+        {
+            if (currentSkeleton == null)
+                return;
+
+            currentSkeleton.Finished -= OnPuzzleFinished;
+            // Destroy удалит объект в конце кадра, поэтому сразу прячем старые кости.
+            currentSkeleton.gameObject.SetActive(false);
+            Destroy(currentSkeleton.gameObject);
+            currentSkeleton = null;
         }
 
         public override void Enter()

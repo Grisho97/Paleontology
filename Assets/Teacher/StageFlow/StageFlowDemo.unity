@@ -3214,6 +3214,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1238140532}
   - component: {fileID: 8130000101}
+  - component: {fileID: 8130000104}
   - component: {fileID: 1238140533}
   - component: {fileID: 8130000102}
   - component: {fileID: 8130000103}
@@ -6526,6 +6527,20 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 724f395bb68f4bdc9be7aa504e981689, type: 2}
   - {fileID: 11400000, guid: 48d91b9cbda842638b1615e710f4a1cd, type: 2}
   - {fileID: 11400000, guid: 3e56e23c9cde44c282f8989097266432, type: 2}
+  idleTimer: {fileID: 8130000104}
+--- !u!114 &8130000104
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1238140531}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc007aa0bcf84f67878de4c7b68f1a9d, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.IdleTimer
+  idleTimeout: 60
 --- !u!114 &8130000102
 MonoBehaviour:
   m_ObjectHideFlags: 0

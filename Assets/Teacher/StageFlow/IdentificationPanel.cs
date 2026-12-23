@@ -142,6 +142,8 @@ namespace Teacher.StageFlow
         {
             // Отменяем и появление панели, и переход после правильного ответа.
             StopAllCoroutines();
+            ClearHighlight();
+            hint.gameObject.SetActive(false);
             GetComponent<CanvasGroup>().interactable = false;
             gameObject.SetActive(false);
         }

@@ -9,6 +9,7 @@ namespace Teacher.StageFlow
         [SerializeField] private GameState startStage;
         [SerializeField] private List<GameState> roundStates = new();
         [SerializeField] private List<AnimalData> animals = new();
+        [SerializeField] private IdleTimer idleTimer;
 
         private readonly List<AnimalData> remainingAnimals = new();
         private GameState currentState;
@@ -16,12 +17,28 @@ namespace Teacher.StageFlow
 
         private void OnEnable()
         {
+            if (idleTimer == null)
+            {
+                Debug.LogError("Назначьте компонент Idle Timer в Game Flow Controller.", this);
+                enabled = false;
+                return;
+            }
+
+            idleTimer.IdleTimeout += ReturnToStart;
+            idleTimer.enabled = currentState != null && currentState != startStage;
+
             if (currentState != null)
                 currentState.Finished += NextState;
         }
 
         private void OnDisable()
         {
+            if (idleTimer != null)
+            {
+                idleTimer.IdleTimeout -= ReturnToStart;
+                idleTimer.enabled = false;
+            }
+
             if (currentState != null)
                 currentState.Finished -= NextState;
         }
@@ -54,14 +71,20 @@ namespace Teacher.StageFlow
         }
 
 #if UNITY_EDITOR
-        // На занятии Escape позволяет проверить выход до появления таймера бездействия.
         private void Update()
         {
-            if (currentState != null && currentState != startStage &&
-                Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-                ChangeState(startStage);
+            if (currentState == null || currentState == startStage)
+                return;
+
+            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+                ReturnToStart();
         }
 #endif
+
+        private void ReturnToStart()
+        {
+            ChangeState(startStage);
+        }
 
         private void ChangeState(GameState nextState)
         {
@@ -72,6 +95,7 @@ namespace Teacher.StageFlow
             }
 
             currentState = nextState;
+            idleTimer.enabled = currentState != startStage;
             currentState.Finished += NextState;
             currentState.Enter();
         }
