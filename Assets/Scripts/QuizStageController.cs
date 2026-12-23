@@ -17,7 +17,7 @@ public class QuizStageController : GameStage
     IEnumerator WaitForEnd()
     {
         yield return new WaitForSeconds(4f);
-        quizScreen.gameObject.SetActive(false);
+        Finish();
     }
     IEnumerator FadeIn(CanvasGroup canvasGroup)
     {
@@ -32,19 +32,19 @@ public class QuizStageController : GameStage
     }
     void OnEnable()
     {
-        answerHolder.CorrectAnswer += Exit;
+        answerHolder.CorrectAnswer += () => StartCoroutine(WaitForEnd());
     }
 
     void OnDisable()
     {
         StopAllCoroutines();
-        answerHolder.CorrectAnswer -= Exit;
+        answerHolder.CorrectAnswer -= () => StartCoroutine(WaitForEnd());
     }
 
     public override void Exit()
     {
         canvasGroup.interactable = false;
-        StartCoroutine(WaitForEnd());
+        quizScreen.gameObject.SetActive(false);
     }
 
     public override void Enter()

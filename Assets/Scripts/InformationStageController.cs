@@ -38,19 +38,18 @@ public class InformationStageController : GameStage
     }
     void OnEnable()
     {
-        nextGameButton.onClick.AddListener(Exit);
+        nextGameButton.onClick.AddListener(Finish);
     }
 
     void OnDisable()
     {
-        nextGameButton.onClick.RemoveListener(Exit);
+        nextGameButton.onClick.RemoveListener(Finish);
     }
 
     public override void Exit()
     {
         informationStageScreen.gameObject.SetActive(false);
     }
-
     public override void Enter()
     {
         canvasGroup = informationStageScreen.GetComponent<CanvasGroup>();

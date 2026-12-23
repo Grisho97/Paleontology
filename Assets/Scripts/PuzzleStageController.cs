@@ -7,16 +7,18 @@ public class PuzzleStageController : GameStage
     [SerializeField]
     RectTransform skeletonParent;
     RectTransform currentSkeleton;
-    public void InitializeSkeletonPrefab(RectTransform skeletonPrefab)
+    public override void PrepareAnimal(AnimalData data)
     {
+        Debug.Log("PrepareAnimal");
         if(currentSkeleton != null)
         {
-            bonesHolder.PuzzleStageFinal -= Exit;
+            bonesHolder.PuzzleStageFinal -= Finish;
             Destroy(currentSkeleton.gameObject);
         }
-        currentSkeleton = Instantiate(skeletonPrefab, skeletonParent);
+        currentSkeleton = Instantiate(data.prefab, skeletonParent);
+        Debug.Log("{currentSkeleton.name}");
         bonesHolder = currentSkeleton.GetComponent<BonesHolder>();
-        bonesHolder.PuzzleStageFinal += Exit;
+        bonesHolder.PuzzleStageFinal += Finish;
     }
     void OnEnable()
     {
@@ -30,6 +32,8 @@ public class PuzzleStageController : GameStage
 
     public override void Exit()
     {
+        Destroy(currentSkeleton.gameObject);
+        bonesHolder.PuzzleStageFinal -= Finish;
         bonesHolder.isFinished = true;
         Debug.Log("Puzzle finished");
     }

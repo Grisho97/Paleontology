@@ -14,15 +14,7 @@ public class GameStagesController : MonoBehaviour
     [SerializeField]
     List<GameStage> gameStages;
     [SerializeField]
-    StartScreenContntroller startScreenContntroller;
-    [SerializeField]
-    ExcavationStageController excavationStageController;
-    [SerializeField]
-    PuzzleStageController puzzleStageController;
-    [SerializeField]
-    QuizStageController quizStageController;
-    [SerializeField]
-    InformationStageController informationStageController;
+    TimeoutMode timeoutMode;
     GameStage currentStage;
     void InitializeAnimal()
     {
@@ -40,24 +32,23 @@ public class GameStagesController : MonoBehaviour
         {
             el.PrepareAnimal(animalData);
         }
-        puzzleStageController.InitializeSkeletonPrefab(animalData.prefab);
-        ChangeStage(excavationStageController);
     }
     void Restart()
     {
-        
+        if(currentStage == gameStages[0])
+        return;
+        ChangeStage(gameStages[0]);
+        InitializeAnimal();
     }
     void NextStage()
     {
         int nextIndex = gameStages.IndexOf(currentStage) + 1;
         if(nextIndex >= gameStages.Count())
         {
+            nextIndex = 1;
             InitializeAnimal();
         }
-        else
-        {
-            ChangeStage(gameStages[nextIndex]);
-        }
+        ChangeStage(gameStages[nextIndex]);
     }
     void ChangeStage(GameStage next)
     {
@@ -69,10 +60,7 @@ public class GameStagesController : MonoBehaviour
     }
     void Update()
     {
-        if(Keyboard.current.escapeKey.wasPressedThisFrame == true)
-        {
-            Restart();
-        }
+        
     }
     void Start()
     {
@@ -83,11 +71,11 @@ public class GameStagesController : MonoBehaviour
     }
     void OnEnable()
     {
-        
+        timeoutMode.Timeout += Restart;
     }
 
     void OnDisable()
     {
-        
+        timeoutMode.Timeout -= Restart;
     }
 }
