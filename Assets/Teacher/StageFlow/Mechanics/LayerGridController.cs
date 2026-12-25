@@ -65,16 +65,20 @@ namespace Teacher.StageFlow.Mechanics
             }
 
             if (tiles.Length > 0 && 100f * clearedTiles / tiles.Length >= autoClearPercent)
-            {
-                IsFinished = true;
-                foreach (RawImage tile in tiles)
-                {
-                    tile.gameObject.SetActive(false);
-                }
+                CompleteLayer();
+        }
 
-                HideBrush();
-                Finished?.Invoke();
-            }
+        public void CompleteLayer()
+        {
+            if (IsFinished)
+                return;
+
+            IsFinished = true;
+            foreach (RawImage tile in tiles)
+                tile.gameObject.SetActive(false);
+
+            HideBrush();
+            Finished?.Invoke();
         }
     }
 }

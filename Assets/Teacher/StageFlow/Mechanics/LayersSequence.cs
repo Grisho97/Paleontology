@@ -33,6 +33,12 @@ namespace Teacher.StageFlow.Mechanics
             }
         }
 
+        public void CompleteAllLayers()
+        {
+            foreach (LayerGridController layer in layers)
+                layer.CompleteLayer();
+        }
+
         public LayerGridController GetCurrentLayer()
         {
             foreach (LayerGridController layer in layers)

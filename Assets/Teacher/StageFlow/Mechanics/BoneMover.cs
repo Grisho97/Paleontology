@@ -8,6 +8,7 @@ namespace Teacher.StageFlow.Mechanics
     {
         [SerializeField] private PuzzleFinishController puzzleFinishController;
         [SerializeField] private float matchRadius = 60f;
+        [SerializeField] private Vector2 assembledPosition;
 
         private BoneConnector[] connectors;
         private List<BoneMover> group = new();
@@ -15,6 +16,7 @@ namespace Teacher.StageFlow.Mechanics
         private RectTransform board;
         private Vector2 offset;
         private int? pointerId;
+        private Vector2 startPosition;
 
         private void Awake()
         {
@@ -62,6 +64,17 @@ namespace Teacher.StageFlow.Mechanics
         public void CancelDrag()
         {
             pointerId = null;
+        }
+
+        public void BeginAssembly(List<BoneMover> allBones)
+        {
+            startPosition = piece.anchoredPosition;
+            group = allBones;
+        }
+
+        public void MoveToAssemblyPosition(float progress)
+        {
+            piece.anchoredPosition = Vector2.Lerp(startPosition, assembledPosition, progress);
         }
 
         private void TryMatch()

@@ -142,6 +142,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
+  assembledPosition: {x: -294.98, y: 100.405}
 --- !u!1 &300000
 GameObject:
   m_ObjectHideFlags: 0
@@ -281,6 +282,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
+  assembledPosition: {x: -128.785, y: 77.185}
 --- !u!1 &300004
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,6 +474,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
+  assembledPosition: {x: -1.075, y: 64.285}
 --- !u!1 &300014
 GameObject:
   m_ObjectHideFlags: 0
@@ -760,6 +763,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
+  assembledPosition: {x: 84.28, y: -51.385}
 --- !u!1 &300024
 GameObject:
   m_ObjectHideFlags: 0
@@ -898,6 +902,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
+  assembledPosition: {x: -116.1, y: -98.685}
 --- !u!1 &300034
 GameObject:
   m_ObjectHideFlags: 0
@@ -1036,6 +1041,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Teacher.StageFlow.Mechanics.BoneMover
   puzzleFinishController: {fileID: 11400000}
   matchRadius: 60
+  assembledPosition: {x: 220.375, y: 84.925}
 --- !u!1 &300044
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,16 +10,20 @@ namespace Teacher.StageFlow
         [SerializeField] private List<GameState> roundStates = new();
         [SerializeField] private List<AnimalData> animals = new();
         [SerializeField] private IdleTimer idleTimer;
+        [SerializeField] private GameObject helpButton;
+        [SerializeField, Min(1f)] private float helpDelay = 40f;
 
+        private float stageTime;
+        private bool waitingForHelp;
         private readonly List<AnimalData> remainingAnimals = new();
         private GameState currentState;
         private AnimalData currentAnimal;
 
         private void OnEnable()
         {
-            if (idleTimer == null)
+            if (idleTimer == null || helpButton == null)
             {
-                Debug.LogError("Назначьте компонент Idle Timer в Game Flow Controller.", this);
+                Debug.LogError("Назначьте Idle Timer и Help Button в Game Flow Controller.", this);
                 enabled = false;
                 return;
             }
@@ -28,11 +32,17 @@ namespace Teacher.StageFlow
             idleTimer.enabled = currentState != null && currentState != startStage;
 
             if (currentState != null)
+            {
                 currentState.Finished += NextState;
+                ResetHelp();
+            }
         }
 
         private void OnDisable()
         {
+            if (helpButton != null)
+                helpButton.SetActive(false);
+
             if (idleTimer != null)
             {
                 idleTimer.IdleTimeout -= ReturnToStart;
@@ -70,16 +80,46 @@ namespace Teacher.StageFlow
             return true;
         }
 
-#if UNITY_EDITOR
         private void Update()
         {
-            if (currentState == null || currentState == startStage)
+#if UNITY_EDITOR
+            if (currentState != null && currentState != startStage &&
+                Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            {
+                ReturnToStart();
+                return;
+            }
+#endif
+            if (!waitingForHelp)
                 return;
 
-            if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
-                ReturnToStart();
+            // Считаем время этапа, даже когда посетитель активно играет.
+            stageTime += Time.unscaledDeltaTime;
+            if (stageTime >= helpDelay)
+            {
+                waitingForHelp = false;
+                helpButton.SetActive(true);
+            }
         }
-#endif
+
+        private void ResetHelp()
+        {
+            helpButton.SetActive(false);
+            stageTime = 0f;
+            waitingForHelp = currentState is IHelpable;
+        }
+
+        public void RequestHelp()
+        {
+            if (!helpButton.activeInHierarchy)
+                return;
+
+            if (currentState is IHelpable helpable)
+            {
+                helpButton.SetActive(false);
+                helpable.Help();
+            }
+        }
 
         private void ReturnToStart()
         {
@@ -95,6 +135,7 @@ namespace Teacher.StageFlow
             }
 
             currentState = nextState;
+            ResetHelp();
             idleTimer.enabled = currentState != startStage;
             currentState.Finished += NextState;
             currentState.Enter();

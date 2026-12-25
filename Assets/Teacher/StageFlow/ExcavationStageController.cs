@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Teacher.StageFlow
 {
-    public class ExcavationStageController : GameState
+    public class ExcavationStageController : GameState, IHelpable
     {
         [SerializeField] private GameObject excavationScreen;
         [SerializeField] private GameObject puzzleScreen;
@@ -29,6 +29,11 @@ namespace Teacher.StageFlow
             ResetExcavation();
             instruction.text = "Выберите инструмент и проводите по породе.";
             instruction.gameObject.SetActive(true);
+        }
+
+        public void Help()
+        {
+            layersSequence.CompleteAllLayers();
         }
 
         public void ResetExcavation()

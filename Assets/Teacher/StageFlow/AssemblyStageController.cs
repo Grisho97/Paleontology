@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Teacher.StageFlow
 {
-    public class AssemblyStageController : GameState
+    public class AssemblyStageController : GameState, IHelpable
     {
         [SerializeField] private RectTransform skeletonBoard;
         [SerializeField] private TMP_Text instruction;
@@ -47,6 +47,12 @@ namespace Teacher.StageFlow
         {
             currentSkeleton.SetMovementEnabled(true);
             instruction.text = "Перетащите части скелета, чтобы соединить их.";
+        }
+
+        public void Help()
+        {
+            instruction.text = "Специалист собирает скелет…";
+            currentSkeleton.AssembleAll();
         }
 
         public override void Exit()
