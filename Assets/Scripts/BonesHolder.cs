@@ -9,6 +9,13 @@ public class BonesHolder : MonoBehaviour
     BoneMover[] boneMovers;
     public bool isFinished = false;
     public event Action PuzzleStageFinal;
+    public void ShowConnectors()
+    {
+        foreach(BoneMover bone in boneMovers)
+        {
+            bone.ShowConnector();
+        }
+    }
     public void InitializeFields()
     {
         foreach(BoneMover bone in boneMovers)

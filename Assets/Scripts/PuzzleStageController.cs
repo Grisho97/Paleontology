@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class PuzzleStageController : GameStage
+public class PuzzleStageController : GameStage, IHelpable
 {
     BonesHolder bonesHolder;
     [SerializeField]
@@ -41,5 +41,10 @@ public class PuzzleStageController : GameStage
     public override void Enter()
     {
        bonesHolder.InitializeFields();
+    }
+
+    public void Help()
+    {
+        bonesHolder.ShowConnectors();
     }
 }

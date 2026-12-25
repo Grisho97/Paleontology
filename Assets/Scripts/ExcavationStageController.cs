@@ -1,7 +1,8 @@
 using System;
+using Teacher.StageFlow;
 using UnityEngine;
 
-public class ExcavationStageController : GameStage
+public class ExcavationStageController : GameStage, IHelpable
 {
     [SerializeField]
     GameObject bonePuzzleScreen;
@@ -44,5 +45,10 @@ public class ExcavationStageController : GameStage
         clickInput.enabled = true;
         layersSequence.enabled = true;
         toolSelecter.enabled = true;
+    }
+
+    public void Help()
+    {
+        layersSequence.FinshAllLayers();
     }
 }

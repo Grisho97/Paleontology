@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameStagesController : MonoBehaviour
 {
@@ -16,6 +17,10 @@ public class GameStagesController : MonoBehaviour
     [SerializeField]
     TimeoutMode timeoutMode;
     GameStage currentStage;
+    [SerializeField]
+    Button helpButton;
+    [SerializeField]
+    HelperTime helperTime;
     void InitializeAnimal()
     {
         if(currentAnimalDatas.Count == 0)
@@ -57,10 +62,27 @@ public class GameStagesController : MonoBehaviour
         currentStage.Exit();
         currentStage = next;
         next.Enter();
+        HideHelp();
     }
-    void Update()
+    void Help()
     {
-        
+        if(currentStage is IHelpable helpable)
+        {
+            helpable.Help();
+        }
+    }
+    void HideHelp()
+    {
+        helpButton.onClick.RemoveAllListeners();
+        helpButton.gameObject.SetActive(false);
+        helperTime.ResetHelperTime();
+    }
+    void ShowHelp()
+    {
+        if(currentStage is not IHelpable)
+        return;
+        helpButton.gameObject.SetActive(true);
+        helpButton.onClick.AddListener(Help);
     }
     void Start()
     {
@@ -71,11 +93,14 @@ public class GameStagesController : MonoBehaviour
     }
     void OnEnable()
     {
+
         timeoutMode.Timeout += Restart;
+        helperTime.TimeToHelp += ShowHelp;
     }
 
     void OnDisable()
     {
         timeoutMode.Timeout -= Restart;
+        helperTime.TimeToHelp -= ShowHelp;
     }
 }

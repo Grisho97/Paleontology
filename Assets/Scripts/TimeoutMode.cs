@@ -8,10 +8,6 @@ public class TimeoutMode : MonoBehaviour
     float timeotValue = 30f;
     float currentTime = 0f;
     public event Action Timeout;
-    void Start()
-    {
-        
-    }
     void Update()
     {
         if(Mouse.current.leftButton.isPressed || Mouse.current.rightButton.isPressed)

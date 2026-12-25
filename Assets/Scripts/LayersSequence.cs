@@ -7,6 +7,13 @@ public class LayersSequence : MonoBehaviour
     [SerializeField]
     LayerGridController[] layers;
     public event Action AllLayersFinished;
+    public void FinshAllLayers()
+    {
+        foreach(LayerGridController layer in layers)
+        {
+            layer.FinishLayer();
+        }
+    }
     public void ResetLayers()
     {
         foreach(LayerGridController layer in layers)

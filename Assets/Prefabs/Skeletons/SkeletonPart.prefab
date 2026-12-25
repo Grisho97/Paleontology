@@ -86,8 +86,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d85d05c58cd60da45b038a35062e4430, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoneMover
-  puzzleFinishController: {fileID: 0}
-  matchRadius: 60
+  matchRadiusLocal: 60
+  connectedPuzzlePeaces: []
 --- !u!1 &6345200469244370990
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,6 +98,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5619770059027438141}
   - component: {fileID: 3055309684515197962}
+  - component: {fileID: 8065579658649101339}
+  - component: {fileID: 7390487180568709578}
   m_Layer: 5
   m_Name: ConnectPoint
   m_TagString: Untagged
@@ -122,7 +124,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 100, y: 100}
+  m_SizeDelta: {x: 50, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &3055309684515197962
 MonoBehaviour:
@@ -137,4 +139,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoneConnector
   matchigPoint: {fileID: 0}
-  parentBone: {fileID: 0}
+--- !u!222 &8065579658649101339
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6345200469244370990}
+  m_CullTransparentMesh: 1
+--- !u!114 &7390487180568709578
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6345200469244370990}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.RawImage
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Texture: {fileID: 0}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1

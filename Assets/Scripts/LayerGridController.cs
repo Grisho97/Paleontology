@@ -38,6 +38,20 @@ public class LayerGridController : MonoBehaviour
         brush.position = clickPosition;
         brush.gameObject.SetActive(true);
     }
+    public void FinishLayer()
+    {
+        if(raws.Length == 0 || isFinal)
+        {
+            return;
+        }
+        foreach(RawImage raw in raws)
+        {
+            raw.gameObject.SetActive(false);
+        }
+        isFinal = true;
+        HideBrush();
+        LayerFinished.Invoke();
+    }
     void CheckFinal()
     {
         if(raws.Length == 0 || isFinal)
@@ -47,14 +61,7 @@ public class LayerGridController : MonoBehaviour
         float currentPrecent = 100f / (float)raws.Length * removedRawsCount;
         if(currentPrecent >= autoClearPercent)
         {
-            foreach(RawImage raw in raws)
-            {
-                raw.gameObject.SetActive(false);
-                isFinal = true;
-            }
-            HideBrush();
-            Debug.Log("final");
-            LayerFinished.Invoke();
+            FinishLayer();
         }
     }
     public void OnClick(Vector2 clickPosition, PikedTool pikedTool)

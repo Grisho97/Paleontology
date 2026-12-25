@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class BoneMover : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDragHandler
 {
@@ -16,6 +17,13 @@ public class BoneMover : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
     bool isCanMove;
     bool isFinished;
     public event Action<int> AnyBoneConnected;
+    public void ShowConnector()
+    {
+        foreach(BoneConnector connector in boneConnectors)
+        {
+            connector.GetComponent<RawImage>().enabled = true;
+        }
+    }
     public void SetIsCanMove(bool value)
     {
         isCanMove = value;
