@@ -44,6 +44,8 @@ public class BoneMover : MonoBehaviour, IBeginDragHandler, IEndDragHandler, IDra
             Vector2 boardDistanse = boardSize.InverseTransformVector(distance);
             if(boardDistanse.magnitude > matchRadiusLocal || connectedPuzzlePeaces == secondBone.connectedPuzzlePeaces)
             continue;
+            conection.gameObject.SetActive(false);
+            conection.matchigPoint.gameObject.SetActive(false);
             secondBone.MoveBones(boardDistanse);
             connectedPuzzlePeaces.AddRange(secondBone.connectedPuzzlePeaces);
             foreach(BoneMover bone in secondBone.connectedPuzzlePeaces)

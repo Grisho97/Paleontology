@@ -49,6 +49,7 @@ public class ExcavationStageController : GameStage, IHelpable
 
     public void Help()
     {
-        layersSequence.FinshAllLayers();
+        // layersSequence.FinshAllLayers();
+        toolSelecter.ShowTrueTool(layersSequence.GetCurrentLayer().pikedTool1);
     }
 }

@@ -14,7 +14,7 @@ public class LayerGridController : MonoBehaviour
     [SerializeField]
     RectTransform rawsParent;
     [SerializeField]
-    PikedTool pikedTool1;
+    public PikedTool pikedTool1;
     RectTransform brush;
     public bool isFinal = false;
     private int removedRawsCount = 0;

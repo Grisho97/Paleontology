@@ -20,16 +20,6 @@ public class PuzzleStageController : GameStage, IHelpable
         bonesHolder = currentSkeleton.GetComponent<BonesHolder>();
         bonesHolder.PuzzleStageFinal += Finish;
     }
-    void OnEnable()
-    {
-        
-    }
-
-    void OnDisable()
-    {
-        
-    }
-
     public override void Exit()
     {
         Destroy(currentSkeleton.gameObject);

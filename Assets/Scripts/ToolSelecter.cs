@@ -4,6 +4,8 @@ public enum PikedTool{Empty, Brush, Shovel, Pickaxe}
 public class ToolSelecter : MonoBehaviour
 {
     [SerializeField]
+    RectTransform hintText;
+    [SerializeField]
     Sprite buttonPressedTexture;
     [SerializeField]
     Sprite buttonDegfaultTexture;
@@ -15,6 +17,16 @@ public class ToolSelecter : MonoBehaviour
     Button pickaxeButton;
     Button[] buttons;
     PikedTool pikedTool = PikedTool.Empty;
+    public void ShowTrueTool(PikedTool trueTool)
+    {
+        hintText.gameObject.SetActive(true);
+        switch (trueTool)
+        {
+            case(PikedTool.Brush): brushButton.image.color = Color.red; break; 
+            case(PikedTool.Shovel): shovelButton.image.color = Color.red; break; 
+            case(PikedTool.Pickaxe): pickaxeButton.image.color = Color.red; break; 
+        }
+    }
     public void SetPikedToolInDefault()
     {
         pikedTool = PikedTool.Empty;
@@ -33,6 +45,8 @@ public class ToolSelecter : MonoBehaviour
         {
             button1.image.sprite = buttonDegfaultTexture;
         }
+        button.image.color = Color.white;
+        hintText.gameObject.SetActive(false);
         button.image.sprite = buttonPressedTexture;
         this.pikedTool = pikedTool;
     }
