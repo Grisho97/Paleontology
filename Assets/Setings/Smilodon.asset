@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0db983aa935ad5746ae59a96b87a9f9c, type: 3}
+  m_Name: Smilodon
+  m_EditorClassIdentifier: Assembly-CSharp::AnimalData
+  prefab: {fileID: 7452272588532289183, guid: ae9a9a079c489994b9a8f64677df8263, type: 3}
+  imageQuiz: {fileID: 2800000, guid: 6e8a52750dfa4a3bbe29b9c06055be63, type: 3}
+  trueAnswer: "\u0421\u043C\u0438\u043B\u043E\u0434\u043E\u043D"
+  answers:
+  - 1
+  - 2
+  - "\u0421\u043C\u0438\u043B\u043E\u0434\u043E\u043D"
+  informationImage: {fileID: 2800000, guid: 42daacac51bd483e8b64eebf49e947a3, type: 3}
+  animalName: "\u0421\u043C\u0438\u043B\u043E\u0434\u043E\u043D"
+  howToRecognize: "\u0444\u044B\u0432\u0430"
+  facts: "\u0439\u0446\u0443\u043A"
